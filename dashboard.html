@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Store Customer Portal - Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            darkbg: '#0B0F19',
+            cardbg1: '#111827',
+            cardbg2: '#1F2937',
+            primary: '#8B5CF6',
+            secondary: '#EC4899',
+            accent: '#F59E0B',
+          },
+          fontFamily: {
+            sans: ['DM Sans', 'sans-serif'],
+            heading: ['Space Grotesk', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/custom.css">
+  <style>
+    /* Premium SaaS Dashboard overrides */
+    .sidebar-link.active {
+      background-color: rgba(139, 92, 246, 0.1);
+      border-left: 2px solid #8B5CF6;
+      color: #8B5CF6;
+    }
+
+    .neon-glow-border {
+      box-shadow: 0 0 15px rgba(236, 72, 153, 0.15);
+      border-color: rgba(236, 72, 153, 0.3);
+    }
+
+    .badge-locked {
+      filter: grayscale(1) opacity(0.4);
+    }
+  </style>
+</head>
+
+<body class="bg-[#0B0F19] text-[#F3F4F6] h-screen overflow-hidden flex flex-col lg:flex-row">
+
+  <!-- Sidebar Navigation (Desktop) -->
+  <aside
+    class="hidden lg:flex flex-col w-64 glass-panel border-r border-gray-900 p-6 justify-between shrink-0 sticky top-0 h-screen overflow-y-auto">
+    <div class="space-y-8 flex flex-col flex-1">
+      <div class="flex justify-between items-center">
+        <a class="brand-logo flex items-center gap-2 text-lg" href="index.html">
+          <i class="fa-solid fa-prescription-bottle-medical text-[#EC4899]"></i>
+          <span>HEALTH <span class="brand-green">STORE</span></span>
+        </a>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="space-y-1 flex-1">
+        <button onclick="showSection('overview')" id="nav-overview"
+          class="sidebar-link w-full text-left py-2.5 px-4 rounded-lg flex items-center gap-3 text-xs text-[#9CA3AF] hover:text-white transition-all active">
+          <i class="fa-solid fa-chart-pie w-4"></i> Dashboard
+        </button>
+        <button onclick="showSection('progress')" id="nav-progress"
+          class="sidebar-link w-full text-left py-2.5 px-4 rounded-lg flex items-center gap-3 text-xs text-[#9CA3AF] hover:text-white transition-all">
+          <i class="fa-solid fa-truck-ramp-box w-4"></i> Delivery Tracking
+        </button>
+        <button onclick="showSection('log')" id="nav-log"
+          class="sidebar-link w-full text-left py-2.5 px-4 rounded-lg flex items-center gap-3 text-xs text-[#9CA3AF] hover:text-white transition-all">
+          <i class="fa-solid fa-clipboard-list w-4"></i> Order History
+        </button>
+        <button onclick="showSection('achievements')" id="nav-achievements"
+          class="sidebar-link w-full text-left py-2.5 px-4 rounded-lg flex items-center gap-3 text-xs text-[#9CA3AF] hover:text-white transition-all">
+          <i class="fa-solid fa-bell w-4"></i> Refill Reminders
+        </button>
+        <button onclick="showSection('routes')" id="nav-routes"
+          class="sidebar-link w-full text-left py-2.5 px-4 rounded-lg flex items-center gap-3 text-xs text-[#9CA3AF] hover:text-white transition-all">
+          <i class="fa-solid fa-file-medical w-4"></i> Upload Prescription
+        </button>
+        <button onclick="showSection('bookings')" id="nav-bookings"
+          class="sidebar-link w-full text-left py-2.5 px-4 rounded-lg flex items-center gap-3 text-xs text-[#9CA3AF] hover:text-white transition-all">
+          <i class="fa-solid fa-user-doctor w-4"></i> Consult Pharmacist
+        </button>
+        <button onclick="showSection('events')" id="nav-events"
+          class="sidebar-link w-full text-left py-2.5 px-4 rounded-lg flex items-center gap-3 text-xs text-[#9CA3AF] hover:text-white transition-all">
+          <i class="fa-solid fa-id-card w-4"></i> Insurance & Profiles
+        </button>
+        <button onclick="showSection('membership')" id="nav-membership"
+          class="sidebar-link w-full text-left py-2.5 px-4 rounded-lg flex items-center gap-3 text-xs text-[#9CA3AF] hover:text-white transition-all">
+          <i class="fa-solid fa-credit-card w-4"></i> Invoices & Billing
+        </button>
+        <button onclick="showSection('profile')" id="nav-profile"
+          class="sidebar-link w-full text-left py-2.5 px-4 rounded-lg flex items-center gap-3 text-xs text-[#9CA3AF] hover:text-white transition-all">
+          <i class="fa-solid fa-circle-user w-4"></i> Patient Settings
+        </button>
+      </nav>
+    </div>
+
+    <!-- User Section footer -->
+    <div class="flex items-center gap-3 border-t border-gray-900 pt-4">
+      <div class="w-9 h-9 rounded-full overflow-hidden border-2 border-[#8B5CF6]/40 shrink-0">
+        <img src="https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=150" alt="Sarah Jenkins"
+          class="w-full h-full object-cover object-top">
+      </div>
+      <div>
+        <p class="text-xs font-heading">Sarah Jenkins</p>
+        <a href="index.html"
+          class="inline-flex items-center gap-1 text-xs font-medium text-white bg-red-500/80 hover:bg-red-500 px-2 py-0.5 rounded-md transition-colors mt-0.5">
+          <i class="fa-solid fa-right-from-bracket text-[10px]"></i> Log Out
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right Panel Content Wrapper -->
+  <div class="flex-1 flex flex-col h-full max-h-full overflow-hidden">
+    <!-- Top Header Bar -->
+    <header
+      class="w-full glass-panel border-b border-gray-900 px-4 md:px-6 py-4 flex justify-between items-center bg-[#0B0F19]/40 backdrop-blur-md sticky top-0 z-30">
+      <!-- Left side -->
+      <div class="flex items-center gap-3">
+        <!-- Mobile Toggle (Hamburger Button) -->
+        <button class="lg:hidden text-[#F3F4F6] text-xl" id="mobile-menu-btn" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <!-- Mobile Brand Logo -->
+        <a class="brand-logo lg:hidden flex items-center gap-2" href="index.html">
+          <i class="fa-solid fa-prescription-bottle-medical text-[#EC4899]"></i>
+          <span>HEALTH <span class="brand-green">STORE</span></span>
+        </a>
+        <!-- Desktop Welcome Message -->
+        <div class="hidden lg:block">
+          <h2 class="text-base md:text-lg font-heading text-[#F3F4F6] m-0">Welcome Back, Sarah</h2>
+          <p class="text-[10px] text-[#9CA3AF] m-0">Personal Care & Family Pharmacy Portal</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <!-- Settings Dropdown -->
+        <div class="relative dropdown hidden lg:block">
+          <button class="w-9 h-9 flex items-center justify-center rounded-full border border-gray-800 hover:bg-gray-800 transition-colors dropdown-toggle no-caret"
+            id="settings-dropdown" data-bs-toggle="dropdown" aria-expanded="false" title="Settings">
+            <i class="fa-solid fa-gear text-lg text-gray-300 transition-transform duration-500 hover:rotate-90"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end bg-[#111827] border border-gray-800 rounded-xl p-2 min-w-[160px] shadow-2xl" aria-labelledby="settings-dropdown">
+            <li>
+              <button id="theme-toggle" class="dropdown-item flex items-center gap-2 py-2 text-xs text-[#D1D5DB] hover:text-white rounded-lg transition-colors">
+                <i id="theme-icon" class="fa-regular fa-sun text-[#F59E0B] w-4 text-center"></i>
+                <span>Theme</span>
+              </button>
+            </li>
+            <li>
+              <button id="rtl-toggle" class="dropdown-item flex items-center gap-2 py-2 text-xs text-[#D1D5DB] hover:text-white rounded-lg transition-colors">
+                <i id="rtl-icon" class="fa-solid fa-right-left text-gray-300 w-4 text-center"></i>
+                <span>Layout Direction</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+        <div class="flex items-center gap-2 lg:pl-3 lg:border-l lg:border-gray-800">
+          <div class="w-9 h-9 rounded-full overflow-hidden border-2 border-[#8B5CF6]/40 shrink-0">
+            <img src="https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=150" alt="Sarah Jenkins"
+              class="w-full h-full object-cover object-top">
+          </div>
+          <span class="hidden sm:inline text-xs font-heading text-[#F3F4F6]">Sarah Jenkins</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Dropdown Navigation for Dashboard -->
+    <div id="mobile-menu"
+      class="hidden fixed top-[73px] left-0 w-full glass-panel py-6 px-4 z-40 lg:hidden flex flex-col gap-2 border-b border-gray-900">
+      <button onclick="showSection('overview'); document.getElementById('mobile-menu').classList.add('hidden');" id="mobile-nav-overview"
+        class="mobile-nav-link w-full text-left py-2 px-3 rounded-lg flex items-center gap-3 text-xs text-[#D1D5DB] hover:bg-gray-800 transition-all active">
+        <i class="fa-solid fa-chart-pie w-4"></i> Dashboard
+      </button>
+      <button onclick="showSection('progress'); document.getElementById('mobile-menu').classList.add('hidden');" id="mobile-nav-progress"
+        class="mobile-nav-link w-full text-left py-2 px-3 rounded-lg flex items-center gap-3 text-xs text-[#D1D5DB] hover:bg-gray-800 transition-all">
+        <i class="fa-solid fa-truck-ramp-box w-4"></i> Delivery Tracking
+      </button>
+      <button onclick="showSection('log'); document.getElementById('mobile-menu').classList.add('hidden');" id="mobile-nav-log"
+        class="mobile-nav-link w-full text-left py-2 px-3 rounded-lg flex items-center gap-3 text-xs text-[#D1D5DB] hover:bg-gray-800 transition-all">
+        <i class="fa-solid fa-clipboard-list w-4"></i> Order History
+      </button>
+      <button onclick="showSection('achievements'); document.getElementById('mobile-menu').classList.add('hidden');" id="mobile-nav-achievements"
+        class="mobile-nav-link w-full text-left py-2 px-3 rounded-lg flex items-center gap-3 text-xs text-[#D1D5DB] hover:bg-gray-800 transition-all">
+        <i class="fa-solid fa-bell w-4"></i> Refill Reminders
+      </button>
+      <button onclick="showSection('routes'); document.getElementById('mobile-menu').classList.add('hidden');" id="mobile-nav-routes"
+        class="mobile-nav-link w-full text-left py-2 px-3 rounded-lg flex items-center gap-3 text-xs text-[#D1D5DB] hover:bg-gray-800 transition-all">
+        <i class="fa-solid fa-file-medical w-4"></i> Upload Prescription
+      </button>
+      <button onclick="showSection('bookings'); document.getElementById('mobile-menu').classList.add('hidden');" id="mobile-nav-bookings"
+        class="mobile-nav-link w-full text-left py-2 px-3 rounded-lg flex items-center gap-3 text-xs text-[#D1D5DB] hover:bg-gray-800 transition-all">
+        <i class="fa-solid fa-user-doctor w-4"></i> Consult Pharmacist
+      </button>
+      <button onclick="showSection('events'); document.getElementById('mobile-menu').classList.add('hidden');" id="mobile-nav-events"
+        class="mobile-nav-link w-full text-left py-2 px-3 rounded-lg flex items-center gap-3 text-xs text-[#D1D5DB] hover:bg-gray-800 transition-all">
+        <i class="fa-solid fa-id-card w-4"></i> Insurance & Profiles
+      </button>
+      <button onclick="showSection('membership'); document.getElementById('mobile-menu').classList.add('hidden');" id="mobile-nav-membership"
+        class="mobile-nav-link w-full text-left py-2 px-3 rounded-lg flex items-center gap-3 text-xs text-[#D1D5DB] hover:bg-gray-800 transition-all">
+        <i class="fa-solid fa-credit-card w-4"></i> Invoices & Billing
+      </button>
+      <button onclick="showSection('profile'); document.getElementById('mobile-menu').classList.add('hidden');" id="mobile-nav-profile"
+        class="mobile-nav-link w-full text-left py-2 px-3 rounded-lg flex items-center gap-3 text-xs text-[#D1D5DB] hover:bg-gray-800 transition-all">
+        <i class="fa-solid fa-circle-user w-4"></i> Patient Settings
+      </button>
+      <div class="h-[1px] bg-gray-800 my-2"></div>
+      <!-- Mobile Settings Dropdown -->
+      <div class="relative dropdown self-center my-2">
+        <button class="w-10 h-10 flex items-center justify-center rounded-full border border-gray-800 hover:bg-gray-800 bg-[#0B0F19]/60 backdrop-blur text-[#F3F4F6] transition-all dropdown-toggle no-caret"
+          id="settings-dropdown-mobile" data-bs-toggle="dropdown" aria-expanded="false" title="Settings">
+          <i class="fa-solid fa-gear text-lg text-gray-300"></i>
+        </button>
+        <ul class="dropdown-menu bg-[#111827] border border-gray-800 rounded-xl p-2 min-w-[160px] shadow-2xl" aria-labelledby="settings-dropdown-mobile">
+          <li>
+            <button id="theme-toggle-mobile" class="dropdown-item flex items-center gap-2 py-2 text-xs text-[#D1D5DB] hover:text-white rounded-lg transition-colors">
+              <i id="theme-icon-mobile" class="fa-regular fa-sun text-[#F59E0B] w-4 text-center"></i>
+              <span>Theme</span>
+            </button>
+          </li>
+          <li>
+            <button id="rtl-toggle-mobile" class="dropdown-item flex items-center gap-2 py-2 text-xs text-[#D1D5DB] hover:text-white rounded-lg transition-colors">
+              <i class="fa-solid fa-right-left text-gray-300 w-4 text-center"></i>
+              <span>Layout Direction</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+      <a href="index.html"
+        class="w-full text-left py-2 px-3 rounded-lg flex items-center gap-3 text-xs text-red-400 hover:bg-red-950/20 transition-all">
+        <i class="fa-solid fa-right-from-bracket w-4"></i> Log Out
+      </a>
+    </div>
+
+    <!-- Main Content Box -->
+    <main class="flex-1 p-3 md:p-8 lg:p-10 overflow-y-auto lg:mb-0 w-full max-w-full overflow-x-hidden">
+
+      <!-- 1. OVERVIEW PANEL -->
+      <div id="panel-overview" class="dashboard-panel space-y-8">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+          <div>
+            <h3 class="text-lg font-heading">Patient Portal Overview</h3>
+            <p class="text-xs text-[#9CA3AF]">Manage medical prescriptions, track home deliveries, and coordinate wellness needs</p>
+          </div>
+          <button onclick="triggerQuickLog()"
+            class="px-4 py-2 rounded-xl bg-[#8B5CF6] hover:bg-[#8B5CF6]/90 text-white font-medium text-xs flex items-center gap-1.5 shadow-lg shadow-[#8B5CF6]/20 shrink-0">
+            <i class="fa-solid fa-plus"></i> New Order / Request Refill
+          </button>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
+          <div class="glass-panel p-3.5 sm:p-5 rounded-2xl space-y-1">
+            <span class="text-[8px] sm:text-[10px] uppercase tracking-normal sm:tracking-wider text-[#9CA3AF]">Active Deliveries</span>
+            <p class="text-sm sm:text-2xl font-heading text-[#EC4899] whitespace-nowrap">1 Shipment</p>
+          </div>
+          <div class="glass-panel p-3.5 sm:p-5 rounded-2xl space-y-1">
+            <span class="text-[8px] sm:text-[10px] uppercase tracking-normal sm:tracking-wider text-[#9CA3AF]">Prescriptions</span>
+            <p class="text-sm sm:text-2xl font-heading text-[#8B5CF6]">3 Verified</p>
+          </div>
+          <div class="glass-panel p-3.5 sm:p-5 rounded-2xl space-y-1">
+            <span class="text-[8px] sm:text-[10px] uppercase tracking-normal sm:tracking-wider text-[#9CA3AF]">Total Orders</span>
+            <p class="text-sm sm:text-2xl font-heading text-[#F59E0B]">14 Placed</p>
+          </div>
+          <div class="glass-panel p-3.5 sm:p-5 rounded-2xl space-y-1">
+            <span class="text-[8px] sm:text-[10px] uppercase tracking-normal sm:tracking-wider text-[#9CA3AF]">Refill Reminders</span>
+            <p class="text-sm sm:text-2xl font-heading text-violet-400">2 Alerts Set</p>
+          </div>
+        </div>
+
+        <!-- Overview Charts & Mini Logs -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full min-w-0">
+          <div class="lg:col-span-8 glass-panel p-4 sm:p-6 rounded-2xl space-y-4 min-w-0">
+            <h4 class="text-sm font-heading">Monthly Order Volume Trend</h4>
+            <div class="h-64 relative w-full overflow-hidden">
+              <canvas id="overviewChart"></canvas>
+            </div>
+          </div>
+          <div class="lg:col-span-4 glass-panel p-6 rounded-2xl space-y-4 min-w-0">
+            <h4 class="text-sm font-heading">Recent Notifications</h4>
+            <div class="space-y-3">
+              <div class="flex items-center gap-3 p-2 bg-[#0B0F19]/40 rounded-xl">
+                <i class="fa-solid fa-triangle-exclamation text-yellow-500 text-lg"></i>
+                <div>
+                  <h5 class="text-xs font-heading">Refill Due Soon</h5>
+                  <p class="text-[10px] text-[#9CA3AF]">Vitamin D3 1000IU is due in 3 days</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 p-2 bg-[#0B0F19]/40 rounded-xl">
+                <i class="fa-solid fa-circle-check text-violet-400 text-lg"></i>
+                <div>
+                  <h5 class="text-xs font-heading">Shipment Dispatched</h5>
+                  <p class="text-[10px] text-[#9CA3AF]">Order #RX-4920 is out for delivery with David</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 p-2 bg-[#0B0F19]/40 rounded-xl">
+                <i class="fa-solid fa-notes-medical text-rose-400 text-lg"></i>
+                <div>
+                  <h5 class="text-xs font-heading">Prescription Approved</h5>
+                  <p class="text-[10px] text-[#9CA3AF]">Dr. Miller's script for Lipitor verified</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 p-2 bg-[#0B0F19]/40 rounded-xl">
+                <i class="fa-solid fa-user-doctor text-red-500 text-lg"></i>
+                <div>
+                  <h5 class="text-xs font-heading">Consultation Scheduled</h5>
+                  <p class="text-[10px] text-[#9CA3AF]">Virtual call with Pharmacist today at 3:00 PM</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. DELIVERY TRACKING PANEL -->
+      <div id="panel-progress" class="dashboard-panel space-y-6 hidden">
+        <div>
+          <h2 class="text-xl font-heading">Real-Time Delivery Tracking</h2>
+          <p class="text-xs text-[#9CA3AF]">Track the live progress of your active medicine shipments.</p>
+        </div>
+
+        <!-- Analytics Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
+          <div class="glass-panel p-4 rounded-xl">
+            <span class="text-[10px] uppercase text-[#9CA3AF]">Estimated Arrival</span>
+            <p class="text-lg font-heading text-violet-400">35 Mins</p>
+            <div class="w-full bg-gray-800 h-1 rounded-full mt-2 overflow-hidden">
+              <div class="bg-violet-500 h-full w-[74%]"></div>
+            </div>
+            <span class="text-[8px] text-[#9CA3AF] mt-1 block">74% of Route Completed</span>
+          </div>
+          <div class="glass-panel p-4 rounded-xl">
+            <span class="text-[10px] uppercase text-[#9CA3AF]">Cargo Temperature</span>
+            <p class="text-lg font-heading text-[#EC4899]">Optimal (4°C)</p>
+            <div class="w-full bg-gray-800 h-1 rounded-full mt-2 overflow-hidden">
+              <div class="bg-[#EC4899] h-full w-[85%]"></div>
+            </div>
+            <span class="text-[8px] text-[#9CA3AF] mt-1 block">Cold-Chain Sensors Verified</span>
+          </div>
+          <div class="glass-panel p-4 rounded-xl">
+            <span class="text-[10px] uppercase text-[#9CA3AF]">Insurance Coverage</span>
+            <p class="text-lg font-heading text-[#F59E0B]">$124.00 Saved</p>
+            <div class="w-full bg-gray-800 h-1 rounded-full mt-2 overflow-hidden">
+              <div class="bg-[#F59E0B] h-full w-[100%]"></div>
+            </div>
+            <span class="text-[8px] text-[#9CA3AF] mt-1 block">85% Co-pay Discount Applied</span>
+          </div>
+          <div class="glass-panel p-4 rounded-xl">
+            <span class="text-[10px] uppercase text-[#9CA3AF]">Courier Contact</span>
+            <p class="text-lg font-heading text-[#8B5CF6]">David K.</p>
+            <div class="w-full bg-gray-800 h-1 rounded-full mt-2 overflow-hidden">
+              <div class="bg-violet-400 h-full w-[100%]"></div>
+            </div>
+            <span class="text-[8px] text-[#9CA3AF] mt-1 block">Rider ID #MED-9403</span>
+          </div>
+        </div>
+
+        <div class="glass-panel p-6 rounded-2xl space-y-4 min-w-0">
+          <h4 class="text-sm font-heading">Historical Prescription Refills Trend (rx count)</h4>
+          <div class="h-80 relative w-full overflow-hidden">
+            <canvas id="fullProgressChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Additional Charts & Lists Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="glass-panel p-6 rounded-2xl space-y-4">
+            <h4 class="text-sm font-heading">Medicine Dispatch Depot Locations</h4>
+            <div class="h-64 relative w-full flex items-center justify-center">
+              <div
+                class="w-full h-full flex items-center justify-center bg-[#0B0F19]/40 rounded-xl border border-gray-900 p-4">
+                <!-- Mock Pie Chart UI -->
+                <div
+                  class="relative w-40 h-40 rounded-full border-8 border-rose-500 flex items-center justify-center shrink-0">
+                  <div
+                    class="absolute inset-0 rounded-full border-8 border-transparent border-t-violet-500 border-r-violet-500">
+                  </div>
+                  <div class="absolute inset-0 rounded-full border-8 border-transparent border-l-yellow-500"></div>
+                  <div class="text-center">
+                    <span class="text-lg font-heading">88%</span>
+                    <p class="text-[8px] text-[#9CA3AF]">On-Time</p>
+                  </div>
+                </div>
+                <div class="ml-6 space-y-2 text-[10px]">
+                  <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span>
+                    Central Pharmacy Hub (45%)</div>
+                  <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                    Downtown Depot (33%)</div>
+                  <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
+                    North Express Hub (12%)</div>
+                  <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-gray-600"></span>
+                    Partner Clinics (10%)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel p-6 rounded-2xl space-y-4">
+            <h4 class="text-sm font-heading">Active Shipment Timeline Checkpoints</h4>
+            <div class="space-y-3.5 text-xs">
+              <div class="flex items-center justify-between p-2.5 bg-[#0B0F19]/60 rounded-xl border border-gray-800">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span>
+                  <span>1. Prescription Approved & Co-pay Verified</span>
+                </div>
+                <span class="text-violet-400 font-mono">10:15 AM</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 bg-[#0B0F19]/60 rounded-xl border border-gray-800">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span>
+                  <span>2. Sealed in Cold-Chain Medical Pack</span>
+                </div>
+                <span class="text-violet-400 font-mono">11:00 AM</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 bg-[#0B0F19]/60 rounded-xl border border-gray-800">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#EC4899] animate-pulse"></span>
+                  <span>3. Out for Dispatch with Rider David K.</span>
+                </div>
+                <span class="text-rose-400 font-mono">In Progress</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 bg-[#0B0F19]/60 rounded-xl border border-gray-800 opacity-50">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-gray-500"></span>
+                  <span>4. Secure Handover & Signature</span>
+                </div>
+                <span class="text-gray-500 font-mono">Pending</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. ORDER HISTORY PANEL -->
+      <div id="panel-log" class="dashboard-panel space-y-6 hidden">
+        <div class="flex justify-between items-center">
+          <div>
+            <h2 class="text-xl font-heading">Medicine Order History</h2>
+            <p class="text-xs text-[#9CA3AF]">Review details and billing statuses of your past pharmacy orders.</p>
+          </div>
+          <button onclick="openLogModal()" class="px-4 py-2 rounded-xl bg-[#8B5CF6] text-white text-xs font-medium"><i
+              class="fa-solid fa-plus mr-1"></i> Order OTC/Refill</button>
+        </div>
+
+        <!-- Logs Filter bar -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-between items-center glass-panel p-4 rounded-xl w-full">
+          <input type="text" id="logSearch" placeholder="Search by Medicine name..."
+            class="px-4 py-1.5 rounded-lg bg-[#0B0F19] border border-gray-800 text-xs w-full sm:max-w-xs focus:outline-none focus:border-[#EC4899]">
+          <select id="logGradeFilter"
+            class="w-full sm:w-auto px-4 py-1.5 rounded-lg bg-[#0B0F19] border border-gray-800 text-xs focus:outline-none focus:border-[#EC4899]">
+            <option value="all">All Types</option>
+            <option value="Rx">Rx Prescriptions</option>
+            <option value="OTC">Over-The-Counter</option>
+            <option value="Supplement">Supplements</option>
+          </select>
+        </div>
+
+        <!-- Logs Table -->
+        <div class="glass-panel rounded-2xl overflow-hidden">
+          <div class="table-responsive">
+            <table class="table table-hover mb-0 text-xs" id="climbLogTable">
+              <thead>
+                <tr class="border-b border-gray-800 text-[#9CA3AF]">
+                  <th class="py-3 px-4">Date</th>
+                  <th class="py-3 px-4">Medicine / Item</th>
+                  <th class="py-3 px-4">Category</th>
+                  <th class="py-3 px-4 text-center">Quantity</th>
+                  <th class="py-3 px-4 text-right">Price Paid</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-900">
+                <tr>
+                  <td class="py-3 px-4 text-gray-500">2026-06-18</td>
+                  <td class="py-3 px-4 font-medium">Lipitor (Atorvastatin) 20mg</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-[#8B5CF6]/20 text-[#8B5CF6]">Rx</span></td>
+                  <td class="py-3 px-4 text-center">30 Tablets</td>
+                  <td class="py-3 px-4 text-right text-violet-400">$42.50</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 text-gray-500">2026-06-16</td>
+                  <td class="py-3 px-4 font-medium">Vitamin C 1000mg Sustained Release</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-[#EC4899]/20 text-[#EC4899]">Supplement</span>
+                  </td>
+                  <td class="py-3 px-4 text-center">1 Bottle</td>
+                  <td class="py-3 px-4 text-right text-violet-400">$12.80</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 text-gray-500">2026-06-15</td>
+                  <td class="py-3 px-4 font-medium">Amoxicillin 500mg Oral Capsules</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-[#8B5CF6]/20 text-[#8B5CF6]">Rx</span></td>
+                  <td class="py-3 px-4 text-center">15 Caps</td>
+                  <td class="py-3 px-4 text-right text-violet-400">$15.10</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 text-gray-500">2026-06-14</td>
+                  <td class="py-3 px-4 font-medium">Advil (Ibuprofen) 200mg Pain Reliever</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-[#F59E0B]/20 text-[#F59E0B]">OTC</span></td>
+                  <td class="py-3 px-4 text-center">1 Pack</td>
+                  <td class="py-3 px-4 text-right text-violet-400">$8.99</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 text-gray-500">2026-06-12</td>
+                  <td class="py-3 px-4 font-medium">Metformin HCL 1000mg</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-[#8B5CF6]/20 text-[#8B5CF6]">Rx</span></td>
+                  <td class="py-3 px-4 text-center">60 Tablets</td>
+                  <td class="py-3 px-4 text-right text-violet-400">$28.40</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 text-gray-500">2026-06-10</td>
+                  <td class="py-3 px-4 font-medium">Centrum Adults Daily Multivitamin</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-[#EC4899]/20 text-[#EC4899]">Supplement</span>
+                  </td>
+                  <td class="py-3 px-4 text-center">1 Bottle</td>
+                  <td class="py-3 px-4 text-right text-violet-400">$18.50</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 text-gray-500">2026-06-08</td>
+                  <td class="py-3 px-4 font-medium">Ventolin HFA (Albuterol) Inhaler</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-[#8B5CF6]/20 text-[#8B5CF6]">Rx</span></td>
+                  <td class="py-3 px-4 text-center">2 Inhalers</td>
+                  <td class="py-3 px-4 text-right text-violet-400">$82.30</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. REFILL REMINDERS PANEL -->
+      <div id="panel-achievements" class="dashboard-panel space-y-6 hidden">
+        <div>
+          <h2 class="text-xl font-heading">Medicine Refill Reminders</h2>
+          <p class="text-xs text-[#9CA3AF]">Set up automatic text or dashboard alerts to keep up with your adherence schedule.</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4">
+          <!-- Reminder 1 -->
+          <div onclick="clickBadge('Daily Blood Pressure')"
+            class="glass-panel p-4 rounded-xl text-center space-y-2 cursor-pointer relative hover:border-gray-600 transition-colors">
+            <i class="fa-solid fa-heart text-violet-400 text-3xl animate-pulse"></i>
+            <h5 class="text-xs font-heading">Blood Pressure Rx</h5>
+            <p class="text-[9px] text-[#9CA3AF]">Active Alerts (Every Morning)</p>
+          </div>
+          <!-- Reminder 2 -->
+          <div onclick="clickBadge('Weekly Supplement Refill')"
+            class="glass-panel p-4 rounded-xl text-center space-y-2 cursor-pointer relative hover:border-gray-600 transition-colors">
+            <i class="fa-solid fa-prescription-bottle text-blue-400 text-3xl"></i>
+            <h5 class="text-xs font-heading">Vitamin D3</h5>
+            <p class="text-[9px] text-[#9CA3AF]">Refill due in 3 days</p>
+          </div>
+          <!-- Reminder 3 -->
+          <div id="badge-50" onclick="unlockFiftyBadge()"
+            class="glass-panel p-4 rounded-xl text-center space-y-2 cursor-pointer relative hover:border-gray-650 transition-colors badge-locked">
+            <i class="fa-solid fa-medal text-[#F59E0B] text-3xl"></i>
+            <h5 class="text-xs font-heading">Adherence Hero</h5>
+            <p class="text-[9px] text-gray-500" id="badge-50-label">Unlock on 30-day streak</p>
+          </div>
+          <!-- Reminder 4 -->
+          <div onclick="clickBadge('Vitamins Adherence')"
+            class="glass-panel p-4 rounded-xl text-center space-y-2 cursor-pointer relative hover:border-gray-600 transition-colors">
+            <i class="fa-solid fa-leaf text-green-400 text-3xl"></i>
+            <h5 class="text-xs font-heading">Multivitamins Alert</h5>
+            <p class="text-[9px] text-[#9CA3AF]">Active (Daily at 8:00 AM)</p>
+          </div>
+          <!-- Reminder 5 -->
+          <div onclick="clickBadge('Diabetes Care')"
+            class="glass-panel p-4 rounded-xl text-center space-y-2 cursor-pointer relative hover:border-gray-600 transition-colors">
+            <i class="fa-solid fa-droplet text-purple-400 text-3xl"></i>
+            <h5 class="text-xs font-heading">Diabetes Check</h5>
+            <p class="text-[9px] text-[#9CA3AF]">Refill in 12 days</p>
+          </div>
+          <!-- Reminder 6 -->
+          <div onclick="clickBadge('Allergy Inhaler')"
+            class="glass-panel p-4 rounded-xl text-center space-y-2 cursor-pointer relative hover:border-gray-600 transition-colors">
+            <i class="fa-solid fa-wind text-rose-400 text-3xl"></i>
+            <h5 class="text-xs font-heading">Daily Allergy Alert</h5>
+            <p class="text-[9px] text-[#9CA3AF]">Active (As Needed)</p>
+          </div>
+          <!-- Reminder 7 -->
+          <div onclick="clickBadge('Asthma Inhaler')"
+            class="glass-panel p-4 rounded-xl text-center space-y-2 cursor-pointer relative hover:border-gray-600 transition-colors">
+            <i class="fa-solid fa-lungs text-yellow-400 text-3xl"></i>
+            <h5 class="text-xs font-heading">Asthma Inhaler</h5>
+            <p class="text-[9px] text-[#9CA3AF]">Refill in 18 days</p>
+          </div>
+          <!-- Reminder 8 -->
+          <div onclick="clickBadge('Immunity Booster')"
+            class="glass-panel p-4 rounded-xl text-center space-y-2 cursor-pointer relative hover:border-gray-600 transition-colors">
+            <i class="fa-solid fa-shield-virus text-orange-400 text-3xl"></i>
+            <h5 class="text-xs font-heading">Immunity Booster</h5>
+            <p class="text-[9px] text-[#9CA3AF]">Active (Every Monday)</p>
+          </div>
+          <!-- Reminder 9 -->
+          <div onclick="clickBadge('Heart Care Refill')"
+            class="glass-panel p-4 rounded-xl text-center space-y-2 cursor-pointer relative hover:border-gray-600 transition-colors">
+            <i class="fa-solid fa-heart-pulse text-indigo-400 text-3xl"></i>
+            <h5 class="text-xs font-heading">Heart Care</h5>
+            <p class="text-[9px] text-[#9CA3AF]">Refill due in 5 days</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. UPLOAD PRESCRIPTION PANEL -->
+      <div id="panel-routes" class="dashboard-panel space-y-6 hidden">
+        <div>
+          <h2 class="text-xl font-heading">Prescription Upload Center</h2>
+          <p class="text-xs text-[#9CA3AF]">Submit doctor's prescription slips securely for review and delivery dispatch.</p>
+        </div>
+
+        <!-- Filters (Uploader Info) -->
+        <div class="flex flex-col sm:flex-row gap-3 glass-panel p-4 rounded-xl text-xs w-full justify-between items-center">
+          <div class="text-[#9CA3AF]">
+            Upload file format: <span class="text-white font-mono">PDF, PNG, JPG</span> up to <span class="text-white font-mono">10MB</span>. All documents are encrypted.
+          </div>
+          <select id="routeGradeFilter"
+            class="w-full sm:w-auto bg-[#0B0F19] border border-gray-800 px-3 py-1.5 rounded-lg focus:outline-none focus:border-[#EC4899]">
+            <option value="all">Pharmacy Delivery Hub</option>
+            <option value="express">Central Express Hub</option>
+            <option value="local">Downtown Pharmacy</option>
+          </select>
+        </div>
+
+        <!-- Drag & Drop Uploader UI Form -->
+        <div class="glass-panel p-8 rounded-3xl text-center space-y-6 relative overflow-hidden border border-gray-850">
+          <div class="border-2 border-dashed border-gray-850 hover:border-[#8B5CF6] transition-colors rounded-2xl p-10 flex flex-col items-center justify-center cursor-pointer bg-[#0B0F19]/20"
+               onclick="document.getElementById('prescriptionFile').click();">
+            <input type="file" id="prescriptionFile" class="hidden" accept=".pdf,.png,.jpg,.jpeg">
+            <i class="fa-solid fa-cloud-arrow-up text-5xl text-[#EC4899] mb-4"></i>
+            <h4 class="text-sm font-heading font-medium">Drag & Drop Prescription Slip Here</h4>
+            <p class="text-xs text-[#9CA3AF] mt-1">Or click to browse your local device files</p>
+          </div>
+
+          <form onsubmit="event.preventDefault(); alert('Prescription uploaded successfully! Our pharmacist will review it within 15 minutes.');"
+                class="space-y-4 max-w-xl mx-auto text-left">
+            <div>
+              <label class="block text-[10px] uppercase text-[#9CA3AF] mb-1">Additional Patient Notes / Instructions</label>
+              <textarea placeholder="e.g. Please deliver after 5:00 PM, request generic substitute if covered by insurance..." rows="3"
+                        class="w-full px-4 py-2.5 bg-[#0B0F19]/80 border border-gray-800 rounded-xl text-xs text-white placeholder-gray-600 focus:outline-none focus:border-[#EC4899] transition-all"></textarea>
+            </div>
+            <button type="submit"
+              class="w-full py-2.5 rounded-xl bg-[#8B5CF6] hover:bg-[#8B5CF6]/90 text-white font-medium text-xs uppercase tracking-wider transition-all">
+              Submit Prescription Document
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- 6. VIRTUAL CONSULTATION PANEL -->
+      <div id="panel-bookings" class="dashboard-panel space-y-6 hidden">
+        <div>
+          <h2 class="text-xl font-heading">Consult a Licensed Pharmacist</h2>
+          <p class="text-xs text-[#9CA3AF]">Schedule secure virtual telehealth consultation meetings or manage care slots.</p>
+        </div>
+
+        <div class="glass-panel p-6 rounded-2xl space-y-4">
+          <h4 class="text-sm font-heading">Upcoming Consultation Sessions</h4>
+          <div
+            class="p-4 bg-[#0B0F19]/60 border border-gray-800 rounded-xl flex flex-col sm:flex-row gap-3 justify-between items-start sm:items-center mb-4">
+            <div class="flex items-start sm:items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-lg bg-[#8B5CF6]/20 flex items-center justify-center text-[#8B5CF6] shrink-0 mt-0.5 sm:mt-0">
+                <i class="fa-solid fa-video"></i>
+              </div>
+              <div>
+                <h5 class="text-xs font-heading">Follow-up Medication Consultation</h5>
+                <p class="text-[10px] text-[#9CA3AF] mt-0.5">Scheduled with Dr. Jane Miller (Pharmacist) • Today at 3:00 PM - 3:15 PM</p>
+              </div>
+            </div>
+            <span
+              class="text-[10px] bg-violet-500/20 text-violet-400 px-2 py-0.5 rounded uppercase font-heading shrink-0">Confirmed</span>
+          </div>
+
+          <div
+            class="p-4 bg-[#0B0F19]/60 border border-gray-800 rounded-xl flex flex-col sm:flex-row gap-3 justify-between items-start sm:items-center mb-4">
+            <div class="flex items-start sm:items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-lg bg-[#EC4899]/20 flex items-center justify-center text-[#EC4899] shrink-0 mt-0.5 sm:mt-0">
+                <i class="fa-solid fa-notes-medical"></i>
+              </div>
+              <div>
+                <h5 class="text-xs font-heading">Chronic Asthma Plan Review</h5>
+                <p class="text-[10px] text-[#9CA3AF] mt-0.5">Scheduled for June 28, 2026 • 10:00 AM (Review inhaler dosage compliance)</p>
+              </div>
+            </div>
+            <span
+              class="text-[10px] bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded uppercase font-heading shrink-0">Confirmed</span>
+          </div>
+
+          <!-- Schedule Maker Form inside card -->
+          <div class="border-t border-gray-800 pt-6">
+            <h4 class="text-sm font-heading mb-4">Book New Pharmacist Virtual Session</h4>
+            <form onsubmit="event.preventDefault(); alert('Virtual consult appointment booked successfully!');"
+              class="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div>
+                <label class="block text-[10px] uppercase text-[#9CA3AF] mb-1">Select Practitioner</label>
+                <select class="w-full px-3 py-2 bg-[#0B0F19] border border-gray-800 rounded-lg text-xs text-white">
+                  <option>Dr. Jane Miller (Rx Review)</option>
+                  <option>Dr. Alan Smith (Allergies)</option>
+                  <option>Dr. Clara Vance (Diabetes)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase text-[#9CA3AF] mb-1">Date</label>
+                <input type="date" required
+                  class="w-full px-3 py-2 bg-[#0B0F19] border border-gray-800 rounded-lg text-xs text-white">
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase text-[#9CA3AF] mb-1">Time Block</label>
+                <select class="w-full px-3 py-2 bg-[#0B0F19] border border-gray-800 rounded-lg text-xs text-white">
+                  <option>09:00 AM - 10:00 AM (Morning)</option>
+                  <option>02:00 PM - 03:00 PM (Afternoon)</option>
+                  <option>05:00 PM - 06:00 PM (Evening)</option>
+                </select>
+              </div>
+              <div class="flex items-end">
+                <button type="submit"
+                  class="w-full py-2.5 rounded-lg bg-[#8B5CF6] hover:bg-[#8B5CF6]/90 text-white font-medium text-xs">Request
+                  Slot</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. MEDICAL PROFILES & INSURANCE -->
+      <div id="panel-events" class="dashboard-panel space-y-6 hidden">
+        <div>
+          <h2 class="text-xl font-heading">Medical Profile & Insurance</h2>
+          <p class="text-xs text-[#9CA3AF]">Manage patient profiles and linked co-pay insurance accounts.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 w-full min-w-0">
+          <div class="lg:col-span-1 glass-panel p-6 rounded-2xl space-y-4 flex flex-col justify-between">
+            <div>
+              <h4 class="text-sm font-heading">Insurance Overview</h4>
+              <p class="text-xs text-[#9CA3AF] mt-2">Currently managing **3 active patients** linked under your family health insurance plan.</p>
+              <div class="bg-[#0B0F19]/40 border border-gray-900 rounded-xl p-4 space-y-2 mt-4 text-xs">
+                <div class="flex justify-between"><span>Active Insurers:</span><span
+                    class="text-violet-400 font-medium">BlueCross Care</span></div>
+                <div class="flex justify-between"><span>Policy Status:</span><span
+                    class="text-violet-400 font-medium">Verified</span></div>
+                <div class="flex justify-between"><span>Linked Family:</span><span class="text-violet-400 font-medium">3</span>
+                </div>
+              </div>
+            </div>
+            <button onclick="alert('Insurance database sync triggered...');"
+              class="w-full py-2.5 rounded-xl bg-[#8B5CF6] text-white text-xs font-medium mt-4">Refresh Policy Status</button>
+          </div>
+
+          <div class="lg:col-span-2 glass-panel p-6 rounded-2xl space-y-4">
+            <h4 class="text-sm font-heading">Linked Family Members</h4>
+            <div class="table-responsive">
+              <table class="table table-hover mb-0 text-xs">
+                <thead>
+                  <tr class="border-b border-gray-800 text-[#9CA3AF]">
+                    <th class="py-2.5">Patient Name</th>
+                    <th class="py-2.5">Policy / UID ID</th>
+                    <th class="py-2.5">Last Rx Dispensed</th>
+                    <th class="py-2.5 text-right">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-900">
+                  <tr>
+                    <td class="py-2.5 font-medium">Sarah Jenkins</td>
+                    <td class="py-2.5 font-mono">RX-1025B</td>
+                    <td class="py-2.5 text-gray-500">10 mins ago (Lipitor)</td>
+                    <td class="py-2.5 text-right text-violet-400">Primary Active</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 font-medium">Tommy Jenkins</td>
+                    <td class="py-2.5 font-mono">RX-4089C</td>
+                    <td class="py-2.5 text-gray-500">Yesterday (Amoxicillin)</td>
+                    <td class="py-2.5 text-right text-violet-400">Active (Child)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 font-medium">Robert Jenkins</td>
+                    <td class="py-2.5 font-mono">RX-7821X</td>
+                    <td class="py-2.5 text-gray-500">1 month ago (Ventolin)</td>
+                    <td class="py-2.5 text-right text-violet-400">Active (Spouse)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. BILLING & INVOICES -->
+      <div id="panel-membership" class="dashboard-panel space-y-6 hidden">
+        <div>
+          <h2 class="text-xl font-heading">Invoices & Insurance Copayments</h2>
+          <p class="text-xs text-[#9CA3AF]">Track patient billing records, insurance covers, and card options.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full min-w-0">
+          <div class="lg:col-span-4 glass-panel p-6 rounded-2xl space-y-4 flex flex-col justify-between">
+            <div class="space-y-4">
+              <h4 class="text-sm font-heading">Active Copay Plan</h4>
+              <div class="p-3 bg-[#0B0F19]/40 border border-gray-900 rounded-xl space-y-3 text-xs">
+                <div>
+                  <span class="text-[#9CA3AF] text-[9px] uppercase">Plan Provider</span>
+                  <p class="font-heading">BlueCross Silver Care PPO</p>
+                </div>
+                <div class="flex justify-between">
+                  <div>
+                    <span class="text-[#9CA3AF] text-[9px] uppercase">Rx Co-pay Coverage</span>
+                    <p class="text-violet-400 font-heading">85% Covered</p>
+                  </div>
+                  <div>
+                    <span class="text-[#9CA3AF] text-[9px] uppercase">OTC Covered Limit</span>
+                    <p class="text-violet-400 font-heading">$50 / month</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button onclick="alert('Payment settings and card update portal loaded...');"
+              class="w-full py-2.5 rounded-xl border border-gray-850 hover:bg-gray-800 transition-all text-xs font-medium mt-4">Manage Payment Cards</button>
+          </div>
+
+          <div class="lg:col-span-8 glass-panel p-6 rounded-2xl space-y-4">
+            <h4 class="text-sm font-heading">Recent Invoice History</h4>
+            <div class="table-responsive">
+              <table class="table table-hover mb-0 text-xs">
+                <thead>
+                  <tr class="border-b border-gray-800 text-[#9CA3AF]">
+                    <th class="py-2.5">Billing Period</th>
+                    <th class="py-2.5 text-center">Items Dispensed</th>
+                    <th class="py-2.5 text-right">Insurance Cover</th>
+                    <th class="py-2.5 text-right">Patient Copay Paid</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-900">
+                  <tr>
+                    <td class="py-3 font-medium">May 2026 Invoices</td>
+                    <td class="py-3 text-center">Lipitor + Vitamin C</td>
+                    <td class="py-3 text-right font-heading text-violet-400">$185.00</td>
+                    <td class="py-3 text-right"><span
+                        class="px-2 py-0.5 rounded bg-violet-500/20 text-violet-400 text-[10px]">$55.30 Paid</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 font-medium">April 2026 Invoices</td>
+                    <td class="py-3 text-center">Metformin + Inhaler</td>
+                    <td class="py-3 text-right font-heading text-violet-400">$210.00</td>
+                    <td class="py-3 text-right"><span
+                        class="px-2 py-0.5 rounded bg-violet-500/20 text-violet-400 text-[10px]">$38.40 Paid</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 font-medium">March 2026 Invoices</td>
+                    <td class="py-3 text-center">Amoxicillin + First Aid</td>
+                    <td class="py-3 text-right font-heading text-violet-400">$85.00</td>
+                    <td class="py-3 text-right"><span
+                        class="px-2 py-0.5 rounded bg-violet-500/20 text-violet-400 text-[10px]">$12.50 Paid</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9. PATIENT SETTINGS -->
+      <div id="panel-profile" class="dashboard-panel space-y-6 hidden">
+        <div>
+          <h2 class="text-xl font-heading">Patient Account Settings</h2>
+          <p class="text-xs text-[#9CA3AF]">Update patient demographics, delivery address, and pharmacy notifications.</p>
+        </div>
+
+        <div class="glass-panel p-6 rounded-2xl">
+          <form onsubmit="event.preventDefault(); alert('Patient configurations updated successfully!');"
+            class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[10px] uppercase tracking-widest text-[#9CA3AF] mb-1">Patient Full Name</label>
+                <input type="text" value="Sarah Jenkins"
+                  class="w-full px-4 py-2 bg-[#0B0F19] border border-gray-850 rounded-xl text-xs text-white focus:outline-none focus:border-[#EC4899]">
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-widest text-[#9CA3AF] mb-1">Preferred Local Pharmacy</label>
+                <select
+                  class="w-full px-4 py-2 bg-[#0B0F19] border border-gray-850 rounded-xl text-xs text-white focus:outline-none focus:border-[#EC4899]">
+                  <option>Downtown Medical Center Pharmacy</option>
+                  <option>Northside Wellness Clinic Pharmacy</option>
+                  <option>Central Dispatch Delivery Depot</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-[10px] uppercase tracking-widest text-[#9CA3AF] mb-1">Primary Insurer Policy #</label>
+                <input type="text" value="BC-98402129-A"
+                  class="w-full px-4 py-2 bg-[#0B0F19] border border-gray-850 rounded-xl text-xs text-white focus:outline-none focus:border-[#EC4899]">
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-widest text-[#9CA3AF] mb-1">Contact Email Address</label>
+                <input type="email" value="sarah.jenkins@healthstore.com"
+                  class="w-full px-4 py-2 bg-[#0B0F19] border border-gray-850 rounded-xl text-xs text-white focus:outline-none focus:border-[#EC4899]">
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-widest text-[#9CA3AF] mb-1">Delivery Address Zip Code</label>
+                <input type="text" value="80202"
+                  class="w-full px-4 py-2 bg-[#0B0F19] border border-gray-850 rounded-xl text-xs text-white focus:outline-none focus:border-[#EC4899]">
+              </div>
+            </div>
+
+            <div class="space-y-2 pt-2 border-t border-gray-800">
+              <label class="flex items-center gap-2 cursor-pointer text-xs text-[#9CA3AF]">
+                <input type="checkbox" checked
+                  class="rounded bg-[#0B0F19] border-gray-800 text-[#8B5CF6] focus:ring-0 cursor-pointer">
+                <span>Notify me via SMS/Email on medicine shipment dispatch</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer text-xs text-[#9CA3AF]">
+                <input type="checkbox" checked
+                  class="rounded bg-[#0B0F19] border-gray-800 text-[#8B5CF6] focus:ring-0 cursor-pointer">
+                <span>Automatically queue chronic refill orders when script has balance</span>
+              </label>
+            </div>
+
+            <button type="submit"
+              class="w-full py-2.5 rounded-xl bg-[#8B5CF6] hover:bg-[#8B5CF6]/90 transition-all text-white text-xs font-medium mt-4">Save Patient Preferences</button>
+          </form>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Log Session Modal (Used as New Order / Refill Modal) -->
+  <div class="modal fade" id="logClimbModal" tabindex="-1" aria-labelledby="logClimbModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-[#111827] border border-gray-800 text-white rounded-3xl p-6">
+        <div class="modal-header border-b-0 p-0 justify-between items-center">
+          <h5 class="modal-title font-heading text-lg" id="logClimbModalLabel">Order OTC / Refill Prescription</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-0 mt-4">
+          <form class="space-y-4" id="logClimbForm" onsubmit="submitClimbLog(event)">
+            <div>
+              <label class="block text-[10px] uppercase tracking-widest text-[#9CA3AF] mb-1">Medicine Name / Supplement</label>
+              <input type="text" id="logRouteName" required placeholder="eg. Advil 200mg, Lipitor 20mg"
+                class="w-full px-4 py-2 bg-[#0B0F19] border border-gray-850 rounded-xl text-xs text-white focus:outline-none focus:border-[#EC4899]">
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[10px] uppercase tracking-widest text-[#9CA3AF] mb-1">Category</label>
+                <select id="logRouteGrade"
+                  class="w-full px-4 py-2 bg-[#0B0F19] border border-gray-850 rounded-xl text-xs text-white focus:outline-none focus:border-[#EC4899]">
+                  <option value="Rx">Rx Prescription</option>
+                  <option value="OTC">Over-The-Counter</option>
+                  <option value="Supplement">Supplement</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-widest text-[#9CA3AF] mb-1">Quantity (Packs/Bottles)</label>
+                <input type="number" id="logRouteAttempts" required min="1" max="10" value="1"
+                  class="w-full px-4 py-2 bg-[#0B0F19] border border-gray-850 rounded-xl text-xs text-white focus:outline-none focus:border-[#EC4899]">
+              </div>
+            </div>
+            <button type="submit"
+              class="w-full py-3 rounded-xl bg-[#8B5CF6] hover:bg-[#8B5CF6]/90 transition-all font-medium text-xs uppercase tracking-wider mt-4">
+              Submit Order Request
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+
+</html>
