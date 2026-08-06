@@ -164,4 +164,30 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Inject icons into mobile menu links dynamically
+  const mobileMenuLinks = document.querySelectorAll('#mobile-menu a');
+  const iconMapping = {
+    'index.html': 'fa-solid fa-house',
+    'home2.html': 'fa-solid fa-house-chimney-medical',
+    'about.html': 'fa-solid fa-circle-info',
+    'programs.html': 'fa-solid fa-pills',
+    'coaching.html': 'fa-solid fa-prescription',
+    'community.html': 'fa-solid fa-newspaper',
+    'contact.html': 'fa-solid fa-envelope',
+    'dashboard.html': 'fa-solid fa-chart-line'
+  };
+
+  mobileMenuLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    if (href && !link.querySelector('i') && !link.classList.contains('mobile-signup-btn')) {
+      const filename = href.split('/').pop().split('#')[0].split('?')[0] || 'index.html';
+      const iconClass = iconMapping[filename];
+      if (iconClass) {
+        const iconEl = document.createElement('i');
+        iconEl.className = iconClass;
+        link.insertBefore(iconEl, link.firstChild);
+      }
+    }
+  });
+
 });

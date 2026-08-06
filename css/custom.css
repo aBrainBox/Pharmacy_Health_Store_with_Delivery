@@ -1966,14 +1966,30 @@ footer .social-icon-btn:hover i,
 
 #mobile-menu {
   text-align: left !important;
-  display: flex !important;
+  display: none !important;
   flex-direction: column !important;
   align-items: stretch !important;
   gap: 0.5rem !important;
-  background-color: var(--card-bg-solid) !important;
+  background-color: rgba(17, 24, 39, 0.9) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
   border-bottom: 1px solid var(--card-border) !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25) !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3) !important;
   padding: 1.5rem !important;
+  border-bottom-left-radius: 1.5rem !important;
+  border-bottom-right-radius: 1.5rem !important;
+  transition: all 0.3s ease-in-out !important;
+}
+
+[data-theme="light"] #mobile-menu {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08) !important;
+}
+
+@media (max-width: 1023px) {
+  #mobile-menu:not(.hidden) {
+    display: flex !important;
+  }
 }
 
 /* Base links inside hamburger menu drawer */
@@ -1981,19 +1997,28 @@ footer .social-icon-btn:hover i,
   display: flex !important;
   align-items: center !important;
   width: 100% !important;
-  padding: 0.65rem 1rem !important;
+  padding: 0.75rem 1.25rem !important;
   border-radius: 0.75rem !important;
   color: var(--text-secondary) !important;
-  transition: all 0.25s ease !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
   text-decoration: none !important;
   font-weight: 500 !important;
   text-align: left !important;
 }
 
+/* Link hover animation */
 #mobile-menu a:hover {
   color: var(--secondary) !important;
-  background-color: rgba(139, 92, 246, 0.08) !important;
-  transform: translateX(4px);
+  background-color: rgba(139, 92, 246, 0.1) !important;
+  transform: translateX(8px) !important;
+}
+
+[dir="rtl"] #mobile-menu a:hover {
+  transform: translateX(-8px) !important;
+}
+
+[data-theme="light"] #mobile-menu a:hover {
+  background-color: rgba(124, 58, 237, 0.08) !important;
 }
 
 /* Dark mode default link text color */
@@ -2003,37 +2028,76 @@ footer .social-icon-btn:hover i,
 
 [data-theme="dark"] #mobile-menu a:hover {
   color: #FFFFFF !important;
-  background-color: rgba(255, 255, 255, 0.05) !important;
+  background-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Icon inside links */
+#mobile-menu a i {
+  font-size: 1.1rem !important;
+  margin-right: 0.75rem !important;
+  width: 1.25rem !important;
+  text-align: center !important;
+  color: var(--text-muted) !important;
+  transition: all 0.25s ease !important;
+}
+
+[dir="rtl"] #mobile-menu a i {
+  margin-right: 0 !important;
+  margin-left: 0.75rem !important;
+}
+
+#mobile-menu a:hover i {
+  color: var(--secondary) !important;
+  transform: scale(1.15) !important;
+}
+
+[data-theme="dark"] #mobile-menu a:hover i {
+  color: var(--primary) !important;
 }
 
 /* Active menu item highlighting */
 #mobile-menu a.text-\[\#EC4899\] {
-  background-color: rgba(236, 72, 153, 0.12) !important;
-  border-left: 3.5px solid var(--secondary) !important;
-  padding-left: 1.15rem !important;
+  background: linear-gradient(90deg, rgba(236, 72, 153, 0.15) 0%, rgba(236, 72, 153, 0.02) 100%) !important;
+  border-left: 4px solid var(--secondary) !important;
+  padding-left: 1.25rem !important;
   color: var(--secondary) !important;
   font-weight: 600 !important;
   transform: none !important;
 }
 
+[dir="rtl"] #mobile-menu a.text-\[\#EC4899\] {
+  border-left: none !important;
+  border-right: 4px solid var(--secondary) !important;
+  padding-left: 1.25rem !important;
+  padding-right: 1.25rem !important;
+  background: linear-gradient(270deg, rgba(236, 72, 153, 0.15) 0%, rgba(236, 72, 153, 0.02) 100%) !important;
+}
+
 [data-theme="light"] #mobile-menu a.text-\[\#EC4899\] {
-  background-color: rgba(236, 72, 153, 0.08) !important;
-  color: var(--secondary) !important;
-  border-left-color: var(--secondary) !important;
+  background: linear-gradient(90deg, rgba(236, 72, 153, 0.1) 0%, rgba(236, 72, 153, 0.01) 100%) !important;
 }
 
 /* Nested sub-menu containing Medicines, Prescriptions, Health Blog */
 #mobile-menu .border-l {
-  border-left: 2px solid var(--card-border) !important;
-  padding-left: 1rem !important;
-  margin-left: 0.5rem !important;
-  margin-top: 0.25rem !important;
-  margin-bottom: 0.25rem !important;
+  border-left: 2px solid rgba(139, 92, 246, 0.3) !important;
+  padding-left: 0.75rem !important;
+  margin-left: 1.5rem !important;
+  margin-top: 0.35rem !important;
+  margin-bottom: 0.35rem !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: stretch !important;
-  gap: 0.25rem !important;
+  gap: 0.3rem !important;
   text-align: left !important;
+}
+
+[dir="rtl"] #mobile-menu .border-l {
+  border-left: none !important;
+  border-right: 2px solid rgba(139, 92, 246, 0.3) !important;
+  padding-left: 0 !important;
+  padding-right: 0.75rem !important;
+  margin-left: 0 !important;
+  margin-right: 1.5rem !important;
 }
 
 /* Heading labeled SERVICES inside mobile sub-menu */
@@ -2041,23 +2105,30 @@ footer .social-icon-btn:hover i,
   font-size: 0.75rem !important;
   font-weight: 600 !important;
   color: var(--text-muted) !important;
-  letter-spacing: 0.06em !important;
+  letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
-  margin-bottom: 0.25rem !important;
+  margin-bottom: 0.4rem !important;
   padding-left: 0.5rem !important;
   text-align: left !important;
+  opacity: 0.8 !important;
+}
+
+[dir="rtl"] #mobile-menu .border-l span.font-heading {
+  padding-left: 0 !important;
+  padding-right: 0.5rem !important;
 }
 
 #mobile-menu .border-l a {
   font-size: 0.95rem !important;
-  padding: 0.5rem 1rem !important;
+  padding: 0.6rem 1rem !important;
 }
 
 /* Bottom separator line */
 #mobile-menu .h-\[1px\] {
   background-color: var(--card-border) !important;
-  margin: 1rem 0 !important;
+  margin: 1.25rem 0 !important;
   width: 100% !important;
+  opacity: 0.5 !important;
 }
 
 /* Settings selector dropdown on Mobile */
@@ -2073,11 +2144,17 @@ footer .social-icon-btn:hover i,
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  padding: 0.65rem 1rem !important;
+  padding: 0.75rem 1.25rem !important;
   border-radius: 0.75rem !important;
   border: 1px solid var(--card-border) !important;
   background: transparent !important;
   color: var(--text-secondary) !important;
+  transition: all 0.25s ease !important;
+}
+
+#mobile-menu .dropdown button:hover {
+  background-color: rgba(139, 92, 246, 0.08) !important;
+  color: var(--secondary) !important;
 }
 
 #mobile-menu .dropdown button::before {
@@ -2104,32 +2181,66 @@ footer .social-icon-btn:hover i,
   position: relative !important;
   float: none !important;
   margin-top: 0.5rem !important;
-  background-color: var(--card-bg-solid) !important;
+  background-color: rgba(17, 24, 39, 0.4) !important;
   border: 1px solid var(--card-border) !important;
+  border-radius: 0.75rem !important;
   box-shadow: none !important;
-  padding: 0.5rem !important;
+  padding: 0.4rem !important;
+}
+
+[data-theme="light"] #mobile-menu .dropdown-menu {
+  background-color: rgba(0, 0, 0, 0.03) !important;
+}
+
+#mobile-menu .dropdown-item {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  padding: 0.65rem 1rem !important;
+  border-radius: 0.5rem !important;
+  font-size: 0.9rem !important;
+  color: var(--text-secondary) !important;
+  background: transparent !important;
+  border: none !important;
+  transition: all 0.25s ease !important;
+}
+
+#mobile-menu .dropdown-item:hover {
+  color: var(--secondary) !important;
+  background-color: rgba(139, 92, 246, 0.08) !important;
+}
+
+#mobile-menu .dropdown-item i {
+  margin-right: 0.75rem !important;
+}
+
+[dir="rtl"] #mobile-menu .dropdown-item i {
+  margin-right: 0 !important;
+  margin-left: 0.75rem !important;
 }
 
 /* Sign Up button full width inside hamburger */
 #mobile-menu a.mobile-signup-btn {
   width: 100% !important;
-  background-color: var(--primary) !important;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%) !important;
   color: #FFFFFF !important;
-  padding: 0.75rem 1rem !important;
+  padding: 0.8rem 1.5rem !important;
   border-radius: 0.75rem !important;
   display: inline-flex !important;
   justify-content: center !important;
   align-items: center !important;
   font-weight: 600 !important;
-  margin-top: 0.5rem !important;
+  margin-top: 0.75rem !important;
   text-align: center !important;
   align-self: stretch !important;
-  transform: none !important;
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  text-decoration: none !important;
 }
 
 #mobile-menu a.mobile-signup-btn:hover {
-  background-color: var(--primary) !important;
-  opacity: 0.92 !important;
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5) !important;
+  transform: translateY(-1px) !important;
+  opacity: 1 !important;
   color: #FFFFFF !important;
-  transform: none !important;
 }
