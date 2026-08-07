@@ -16,12 +16,17 @@
       theme: {
         extend: {
           colors: {
-            darkbg: '#0B0F19',
-            cardbg1: '#111827',
-            cardbg2: '#1F2937',
-            primary: '#8B5CF6',
-            secondary: '#EC4899',
-            accent: '#F59E0B',
+            darkbg: '#1C1817',
+            cardbg1: '#231E1D',
+            cardbg2: '#2D2725',
+            primary: '#D38B8B',
+            secondary: '#D4B28C',
+            accent: '#E6C280',
+            violet: {
+              400: '#D38B8B',
+              500: '#B35353',
+              600: '#B58D63',
+            }
           },
           fontFamily: {
             sans: ['DM Sans', 'sans-serif'],
@@ -37,7 +42,7 @@
   <link rel="stylesheet" href="css/custom.css">
 </head>
 
-<body class="bg-[#0B0F19] text-[#F3F4F6]">
+<body class="bg-[#1C1817] text-[#F3F4F6]">
 
   <!-- Scroll Progress -->
   <div id="scroll-progress"></div>
@@ -46,31 +51,31 @@
   <nav class="navbar navbar-expand-lg fixed-top glass-navbar py-3">
     <div class="container-fluid px-4 max-w-7xl mx-auto flex justify-between items-center">
       <a class="brand-logo flex items-center gap-2" href="index.html">
-        <i class="fa-solid fa-prescription-bottle-medical text-[#EC4899]"></i>
+        <i class="fa-solid fa-prescription-bottle-medical text-[#D4B28C]"></i>
         <span>HEALTH <span class="brand-green">STORE</span></span>
       </a>
 
       <!-- Desktop Links -->
       <div class="hidden lg:flex items-center gap-8">
-        <a class="text-[#D1D5DB] hover:text-[#EC4899] transition-colors" href="index.html">Home</a>
-        <a class="text-[#D1D5DB] hover:text-[#EC4899] transition-colors" href="home2.html">Home 2</a>
-        <a class="text-[#D1D5DB] hover:text-[#EC4899] transition-colors" href="about.html">About</a>
+        <a class="text-[#D1D5DB] hover:text-[#D4B28C] transition-colors" href="index.html">Home</a>
+        <a class="text-[#D1D5DB] hover:text-[#D4B28C] transition-colors" href="home2.html">Home 2</a>
+        <a class="text-[#D1D5DB] hover:text-[#D4B28C] transition-colors" href="about.html">About</a>
         
         <!-- Services Hover Dropdown -->
         <div class="relative group">
-          <button class="flex items-center gap-1 text-[#D1D5DB] hover:text-[#EC4899] transition-colors focus:outline-none py-2 font-medium">
+          <button class="flex items-center gap-1 text-[#D1D5DB] hover:text-[#D4B28C] transition-colors focus:outline-none py-2 font-medium">
             <span>Services</span>
             <i class="fa-solid fa-chevron-down text-[10px] transition-transform group-hover:rotate-180"></i>
           </button>
-          <div class="absolute left-0 mt-0 w-48 rounded-xl bg-[#111827]/95 border border-gray-800 shadow-2xl p-2 hidden group-hover:block hover:block transition-all z-50 backdrop-blur-md">
-            <a class="block px-4 py-2 text-xs text-[#D1D5DB] hover:text-[#EC4899] hover:bg-gray-800/50 rounded-lg transition-colors" href="programs.html">Medicines</a>
-            <a class="block px-4 py-2 text-xs text-[#D1D5DB] hover:text-[#EC4899] hover:bg-gray-800/50 rounded-lg transition-colors" href="coaching.html">Prescriptions</a>
-            <a class="block px-4 py-2 text-xs text-[#D1D5DB] hover:text-[#EC4899] hover:bg-gray-800/50 rounded-lg transition-colors" href="community.html">Health Blog</a>
+          <div class="absolute left-0 mt-0 w-48 rounded-xl bg-[#231E1D]/95 border border-gray-800 shadow-2xl p-2 hidden group-hover:block hover:block transition-all z-50 backdrop-blur-md">
+            <a class="block px-4 py-2 text-xs text-[#D1D5DB] hover:text-[#D4B28C] hover:bg-gray-800/50 rounded-lg transition-colors" href="programs.html">Medicines</a>
+            <a class="block px-4 py-2 text-xs text-[#D1D5DB] hover:text-[#D4B28C] hover:bg-gray-800/50 rounded-lg transition-colors" href="coaching.html">Prescriptions</a>
+            <a class="block px-4 py-2 text-xs text-[#D1D5DB] hover:text-[#D4B28C] hover:bg-gray-800/50 rounded-lg transition-colors" href="community.html">Health Blog</a>
           </div>
         </div>
 
-        <a class="text-[#D1D5DB] hover:text-[#EC4899] transition-colors" href="contact.html">Contact</a>
-        <a class="text-[#D1D5DB] hover:text-[#EC4899] transition-colors" href="dashboard.html">Dashboard</a>
+        <a class="text-[#D1D5DB] hover:text-[#D4B28C] transition-colors" href="contact.html">Contact</a>
+        <a class="text-[#D1D5DB] hover:text-[#D4B28C] transition-colors" href="dashboard.html">Dashboard</a>
       </div>
 
       <!-- Action Buttons -->
@@ -81,10 +86,10 @@
             id="settings-dropdown" data-bs-toggle="dropdown" aria-expanded="false" title="Settings">
             <i class="fa-solid fa-gear text-lg text-gray-300 transition-transform duration-500 hover:rotate-90"></i>
           </button>
-          <ul class="dropdown-menu dropdown-menu-end bg-[#111827] border border-gray-800 rounded-xl p-2 min-w-[160px] shadow-2xl" aria-labelledby="settings-dropdown">
+          <ul class="dropdown-menu dropdown-menu-end bg-[#231E1D] border border-gray-800 rounded-xl p-2 min-w-[160px] shadow-2xl" aria-labelledby="settings-dropdown">
             <li>
               <button id="theme-toggle" class="dropdown-item flex items-center gap-2 py-2 text-xs text-[#D1D5DB] hover:text-white rounded-lg transition-colors">
-                <i id="theme-icon" class="fa-regular fa-sun text-[#F59E0B] w-4 text-center"></i>
+                <i id="theme-icon" class="fa-regular fa-sun text-[#E6C280] w-4 text-center"></i>
                 <span>Theme</span>
               </button>
             </li>
@@ -97,7 +102,7 @@
           </ul>
         </div>
         <a href="register.html"
-          class="px-5 py-2 rounded-full border border-[#8B5CF6] bg-[#8B5CF6]/10 text-[#F3F4F6] hover:bg-[#8B5CF6] transition-all duration-300 font-medium text-sm text-decoration-none">
+          class="px-5 py-2 rounded-full border border-[#D38B8B] bg-[#D38B8B]/10 text-[#F3F4F6] hover:bg-[#D38B8B] transition-all duration-300 font-medium text-sm text-decoration-none">
           Sign Up
         </a>
       </div>
@@ -130,14 +135,14 @@
     
     <!-- Mobile Settings Dropdown -->
     <div class="relative dropdown self-center">
-      <button class="w-10 h-10 flex items-center justify-center rounded-full border border-gray-800 hover:bg-gray-800 bg-[#0B0F19]/60 backdrop-blur text-[#F3F4F6] transition-all dropdown-toggle no-caret"
+      <button class="w-10 h-10 flex items-center justify-center rounded-full border border-gray-800 hover:bg-gray-800 bg-[#1C1817]/60 backdrop-blur text-[#F3F4F6] transition-all dropdown-toggle no-caret"
         id="settings-dropdown-mobile" data-bs-toggle="dropdown" aria-expanded="false" title="Settings">
         <i class="fa-solid fa-gear text-lg text-gray-300"></i>
       </button>
-      <ul class="dropdown-menu bg-[#111827] border border-gray-800 rounded-xl p-2 min-w-[160px] shadow-2xl" aria-labelledby="settings-dropdown-mobile">
+      <ul class="dropdown-menu bg-[#231E1D] border border-gray-800 rounded-xl p-2 min-w-[160px] shadow-2xl" aria-labelledby="settings-dropdown-mobile">
         <li>
           <button id="theme-toggle-mobile" class="dropdown-item flex items-center gap-2 py-2 text-xs text-[#D1D5DB] hover:text-white rounded-lg transition-colors">
-            <i id="theme-icon-mobile" class="fa-regular fa-sun text-[#F59E0B] w-4 text-center"></i>
+            <i id="theme-icon-mobile" class="fa-regular fa-sun text-[#E6C280] w-4 text-center"></i>
             <span>Theme</span>
           </button>
         </li>
@@ -151,7 +156,7 @@
     </div>
 
     <a href="register.html"
-      class="w-48 text-center py-2.5 rounded-xl bg-[#8B5CF6] text-white hover:bg-opacity-95 transition-all self-start mobile-signup-btn text-decoration-none">
+      class="w-48 text-center py-2.5 rounded-xl bg-[#D38B8B] text-white hover:bg-opacity-95 transition-all self-start mobile-signup-btn text-decoration-none">
       Sign Up
     </a>
   </div>
@@ -161,41 +166,41 @@
     <div class="bg-gradient-orb orb-primary"></div>
     <div class="container max-w-7xl mx-auto px-4 grid lg:grid-cols-12 gap-12 items-center relative z-10">
       <div class="lg:col-span-7 space-y-6 flex flex-col items-center text-center" data-aos="fade-right">
-        <span class="text-xs uppercase tracking-widest text-[#EC4899] font-heading">Secure Medicine Delivery Portal</span>
+        <span class="text-xs uppercase tracking-widest text-[#D4B28C] font-heading">Secure Medicine Delivery Portal</span>
         <h1 class="text-4xl sm:text-5xl md:text-6xl font-heading leading-tight">
            Order Health <br><span
-            class="text-transparent bg-clip-text bg-gradient-to-r from-[#EC4899] to-[#8B5CF6] text-glow-secondary">Products Online</span>
+            class="text-transparent bg-clip-text bg-gradient-to-r from-[#D4B28C] to-[#D38B8B] text-glow-secondary">Products Online</span>
         </h1>
         <p class="text-[#D1D5DB] text-lg font-light leading-relaxed max-w-xl mx-auto">
           Health Store offers a secure, licensed prescription medication checkout and over-the-counter health shop. We manage your medical shipments, coordinate insurance copay discounts, and guarantee same-day home drop-off.
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 max-w-lg w-full">
           <a href="register.html"
-            class="hero-btn px-8 py-3 rounded-full bg-[#8B5CF6] text-white glow-btn-primary hover:bg-[#8B5CF6]/90 transition-all font-medium text-center w-full">
-            Request Prescription Review
+            class="hero-btn px-8 py-3 rounded-full bg-[#D38B8B] text-white glow-btn-primary hover:bg-[#D38B8B]/90 transition-all font-medium text-center w-full">
+            Request Prescription
           </a>
           <a href="programs.html"
-            class="hero-btn px-8 py-3 rounded-full border border-gray-800 bg-[#111827]/40 hover:border-gray-600 transition-all text-[#F3F4F6] btn-secondary-hero text-center w-full">
-            View Medicine Catalog
+            class="hero-btn px-8 py-3 rounded-full border border-gray-800 bg-[#231E1D]/40 hover:border-gray-600 transition-all text-[#F3F4F6] btn-secondary-hero text-center w-full">
+            View Medicine
           </a>
         </div>
       </div>
       <div class="lg:col-span-5 relative" data-aos="fade-left">
         <!-- Single Hero Image -->
         <div class="h-[340px] sm:h-[420px] lg:h-[500px] rounded-3xl overflow-hidden border border-gray-800 shadow-2xl relative">
-          <img src="https://images.pexels.com/photos/5905681/pexels-photo-5905681.jpeg?auto=compress&cs=tinysrgb&w=500"
+          <img src="https://cnidealpak.com/wp-content/uploads/2024/10/2-A-PE%E5%9C%86%E6%9F%B1%E5%BD%A2%E8%8D%AF%E7%93%B6-%E7%BB%84%E5%90%886.jpg"
             alt="Prescription Medicine Bottles packaging" class="w-full h-full object-cover">
-          <div class="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/60 to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#1C1817]/60 to-transparent"></div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Training Boards Section -> Shop Categories -->
-  <section class="py-24 bg-[#111827]/40 border-y border-gray-800">
+  <section class="py-24 bg-[#231E1D]/40 border-y border-gray-800">
     <div class="container max-w-7xl mx-auto px-4">
       <div class="text-center space-y-3 mb-16" data-aos="fade-up">
-        <span class="text-xs uppercase tracking-widest text-[#8B5CF6] font-heading">Product Types</span>
+        <span class="text-xs uppercase tracking-widest text-[#D38B8B] font-heading">Product Types</span>
         <h2 class="text-3xl font-heading">Healthcare Classifications</h2>
         <p class="text-[#9CA3AF] text-sm max-w-md mx-auto">Standard and prescription pharmaceuticals organized for quick access and dispatch.</p>
       </div>
@@ -204,19 +209,19 @@
         <!-- Card 1 -->
         <div class="glass-panel p-6 rounded-2xl space-y-4 hover:border-gray-700 transition-all" data-aos="fade-up"
           data-aos-delay="100">
-          <h4 class="text-lg font-heading text-[#EC4899]">Prescription Medicines (Rx)</h4>
+          <h4 class="text-lg font-heading text-[#D4B28C]">Prescription Medicines (Rx)</h4>
           <p class="text-xs text-[#9CA3AF]">Critical drugs for cardiovascular, diabetes, respiratory, and thyroid care. Requires doctor slips and pharmacist verification prior to shipment dispensing.</p>
         </div>
         <!-- Card 2 -->
         <div class="glass-panel p-6 rounded-2xl space-y-4 hover:border-gray-700 transition-all" data-aos="fade-up"
           data-aos-delay="200">
-          <h4 class="text-lg font-heading text-[#8B5CF6]">Over-The-Counter (OTC)</h4>
+          <h4 class="text-lg font-heading text-[#D38B8B]">Over-The-Counter (OTC)</h4>
           <p class="text-xs text-[#9CA3AF]">Standard pain relief tablets, cough and allergy syrups, medical creams, and digestives. Available directly without physician scripts.</p>
         </div>
         <!-- Card 3 -->
         <div class="glass-panel p-6 rounded-2xl space-y-4 hover:border-gray-700 transition-all" data-aos="fade-up"
           data-aos-delay="300">
-          <h4 class="text-lg font-heading text-[#F59E0B]">Vitamins & Diagnostic Devices</h4>
+          <h4 class="text-lg font-heading text-[#E6C280]">Vitamins & Diagnostic Devices</h4>
           <p class="text-xs text-[#9CA3AF]">High-grade wellness supplements, multivitamins, blood glucose meters, clinical thermometers, and emergency first aid supplies.</p>
         </div>
       </div>
@@ -224,35 +229,35 @@
   </section>
 
   <!-- Section A: Grid Load Balancing -> Cold-Chain Transport -->
-  <section class="py-24 bg-[#0B0F19]">
+  <section class="py-24 bg-[#1C1817]">
     <div class="container max-w-7xl mx-auto px-4 grid lg:grid-cols-12 gap-12 items-center">
       <div class="lg:col-span-5 relative" data-aos="fade-right">
-        <div class="h-[250px] sm:h-[320px] lg:h-[400px] rounded-3xl overflow-hidden border border-gray-800 shadow-2xl relative">
-          <img src="https://images.pexels.com/photos/6153738/pexels-photo-6153738.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Medicine delivery transport courier"
+        <div class="h-[250px] sm:h-[320px] md:h-[550px] lg:h-[400px] rounded-3xl overflow-hidden border border-gray-800 shadow-2xl relative">
+          <img src="https://www.medrayder.com/assets/images/resources/medcine-order.png" alt="Medicine delivery transport courier"
             class="w-full h-full object-cover">
-          <div class="absolute inset-0 bg-gradient-to-t from-[#0B0F19] to-transparent opacity-60"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#1C1817] to-transparent opacity-60"></div>
         </div>
       </div>
       <div class="lg:col-span-7 space-y-6" data-aos="fade-left">
-        <span class="text-xs uppercase tracking-widest text-[#8B5CF6] font-heading text-center block">Safe Transit</span>
+        <span class="text-xs uppercase tracking-widest text-[#D38B8B] font-heading text-center block">Safe Transit</span>
         <h2 class="text-3xl md:text-4xl font-heading">Temperature-Controlled Distribution</h2>
         <p class="text-[#D1D5DB] text-sm leading-relaxed">
           Our logistics network employs medical-grade cold transport. Built to preserve high-potency drugs like insulin and immunizations at exact thermal intervals from the dispensing desk to your doorstep.
         </p>
 
         <div class="space-y-4 pt-4">
-          <div class="flex gap-4 items-start p-4 bg-[#111827]/40 rounded-2xl border border-gray-900">
+          <div class="flex gap-4 items-start p-4 bg-[#231E1D]/40 rounded-2xl border border-gray-900">
             <div
-              class="w-10 h-10 rounded-lg bg-[#8B5CF6]/10 flex items-center justify-center text-[#8B5CF6] shrink-0 font-heading">
+              class="w-10 h-10 rounded-lg bg-[#D38B8B]/10 flex items-center justify-center text-[#D38B8B] shrink-0 font-heading">
               EXP</div>
             <div>
               <h4 class="text-sm font-heading">Express Same-Day Shipping</h4>
               <p class="text-xs text-[#9CA3AF]">Orders placed before 2:00 PM are packed and delivered within 4 hours by local medical dispatch messengers.</p>
             </div>
           </div>
-          <div class="flex gap-4 items-start p-4 bg-[#111827]/40 rounded-2xl border border-gray-900">
+          <div class="flex gap-4 items-start p-4 bg-[#231E1D]/40 rounded-2xl border border-gray-900">
             <div
-              class="w-10 h-10 rounded-lg bg-[#EC4899]/10 flex items-center justify-center text-[#EC4899] shrink-0 font-heading">
+              class="w-10 h-10 rounded-lg bg-[#D4B28C]/10 flex items-center justify-center text-[#D4B28C] shrink-0 font-heading">
               SEC</div>
             <div>
               <h4 class="text-sm font-heading">Lockbox Prescription Safety</h4>
@@ -265,11 +270,11 @@
   </section>
 
   <!-- Section B: Operations Room -> Patient Portal Control -->
-  <section class="py-24 bg-[#111827]/30 border-y border-gray-800">
+  <section class="py-24 bg-[#231E1D]/30 border-y border-gray-800">
     <div class="container max-w-7xl mx-auto px-4">
       <div class="grid lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-7 space-y-6" data-aos="fade-right">
-          <span class="text-xs uppercase tracking-widest text-[#8B5CF6] font-heading text-center block">Patient Portal</span>
+          <span class="text-xs uppercase tracking-widest text-[#D38B8B] font-heading text-center block">Patient Portal</span>
           <h2 class="text-3xl md:text-4xl font-heading">Interactive Care Coordination</h2>
           <p class="text-[#D1D5DB] text-sm leading-relaxed">
             Manage your family's medication schedules, trace active courier transits, coordinate insurance deductibles, and view complete billing records on your customer portal.
@@ -277,14 +282,14 @@
           <div class="grid md:grid-cols-2 gap-6 pt-4">
             <div class="space-y-2">
               <div class="flex items-center gap-2">
-                <i class="fa-solid fa-clock-rotate-left text-[#8B5CF6]"></i>
+                <i class="fa-solid fa-clock-rotate-left text-[#D38B8B]"></i>
                 <h4 class="text-sm font-heading">Auto-Refill Scheduler</h4>
               </div>
               <p class="text-xs text-[#9CA3AF]">Set chronic medications to auto-refill when script balances drop, guaranteeing dosage continuity.</p>
             </div>
             <div class="space-y-2">
               <div class="flex items-center gap-2">
-                <i class="fa-solid fa-truck-ramp-box text-[#EC4899]"></i>
+                <i class="fa-solid fa-truck-ramp-box text-[#D4B28C]"></i>
                 <h4 class="text-sm font-heading">Live Courier GPS</h4>
               </div>
               <p class="text-xs text-[#9CA3AF]">Track real-time courier maps, rider ETA, and current packing box temperatures directly on screen.</p>
@@ -293,7 +298,7 @@
         </div>
         <div class="lg:col-span-5 relative" data-aos="fade-left">
           <div class="h-[320px] rounded-3xl overflow-hidden border border-gray-800 shadow-2xl relative">
-            <img src="https://images.pexels.com/photos/7551608/pexels-photo-7551608.jpeg?auto=compress&cs=tinysrgb&w=500"
+            <img src="https://empeek.com/wp-content/uploads/2021/06/pexels-cottonbro-5712676.webp"
               alt="Patient tracking prescription app on smartphone" class="w-full h-full object-cover">
             <div class="absolute inset-0 bg-black/40"></div>
           </div>
@@ -303,10 +308,10 @@
   </section>
 
   <!-- Section C: Electrification Steps -> Pharmacy Dispensation Steps -->
-  <section class="py-24 bg-[#0B0F19]">
+  <section class="py-24 bg-[#1C1817]">
     <div class="container max-w-7xl mx-auto px-4 text-center space-y-12">
       <div class="space-y-3 max-w-xl mx-auto" data-aos="fade-up">
-        <span class="text-xs uppercase tracking-widest text-[#EC4899] font-heading">Workflow Steps</span>
+        <span class="text-xs uppercase tracking-widest text-[#D4B28C] font-heading">Workflow Steps</span>
         <h2 class="text-3xl font-heading">Pharmacy Dispensing Steps</h2>
         <p class="text-[#9CA3AF] text-sm">Our systematic clinical process ensures your medication is delivered safely and legally.</p>
       </div>
@@ -317,7 +322,7 @@
           class="glass-panel rounded-2xl overflow-hidden hover:border-gray-700 transition-all text-left flex flex-col justify-between"
           data-aos="fade-up" data-aos-delay="100">
           <div class="h-60 relative overflow-hidden border-b border-gray-800">
-            <img src="https://images.pexels.com/photos/5905709/pexels-photo-5905709.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Prescription Review"
+            <img src="https://www.mcmasteroptimalaging.org/images/default-source/Blog-Post-Images/medication-review.jpg?sfvrsn=5f3538d6_4" alt="Prescription Review"
               class="w-full h-full object-cover">
           </div>
           <div class="p-6 space-y-3">
@@ -330,7 +335,7 @@
           class="glass-panel rounded-2xl overflow-hidden hover:border-gray-700 transition-all text-left flex flex-col justify-between"
           data-aos="fade-up" data-aos-delay="200">
           <div class="h-60 relative overflow-hidden border-b border-gray-800">
-            <img src="https://images.pexels.com/photos/7659564/pexels-photo-7659564.jpeg?auto=compress&cs=tinysrgb&w=400"
+            <img src="https://www.cflowapps.com/wp-content/uploads/2023/02/clms_prcsautomtn.jpg"
               alt="Insurance Claims processing" class="w-full h-full object-cover">
           </div>
           <div class="p-6 space-y-3">
@@ -343,7 +348,7 @@
           class="glass-panel rounded-2xl overflow-hidden hover:border-gray-700 transition-all text-left flex flex-col justify-between md:col-span-2 md:max-w-[calc(50%-1rem)] md:mx-auto lg:col-span-1 lg:max-w-none lg:mx-0"
           data-aos="fade-up" data-aos-delay="300">
           <div class="h-60 relative overflow-hidden border-b border-gray-800">
-            <img src="https://images.pexels.com/photos/6153738/pexels-photo-6153738.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Express Delivery dispatch"
+            <img src="https://thumbs.dreamstime.com/b/express-delivery-icon-concept-truck-stop-watch-service-order-fast-free-worldwide-shipping-modern-design-vector-100201743.jpg" alt="Express Delivery dispatch"
               class="w-full h-full object-cover">
           </div>
           <div class="p-6 space-y-3">
@@ -355,7 +360,7 @@
 
       <div class="pt-6" data-aos="fade-up">
         <a href="coaching.html"
-          class="px-8 py-3 rounded-full bg-[#8B5CF6] text-white hover:bg-[#8B5CF6]/90 transition-all font-medium inline-block shadow-lg shadow-[#8B5CF6]/20">
+          class="px-8 py-3 rounded-full bg-[#D38B8B] text-white hover:bg-[#D38B8B]/90 transition-all font-medium inline-block shadow-lg shadow-[#D38B8B]/20">
           Schedule Pharmacist Consultation
         </a>
       </div>
@@ -363,7 +368,7 @@
   </section>
 
   <!-- Static Testimonial Grid -->
-  <section class="py-24 bg-[#0B0F19]">
+  <section class="py-24 bg-[#1C1817]">
     <div class="container max-w-7xl mx-auto px-4">
       <div class="text-center mb-16">
         <h2 class="text-2xl md:text-3xl font-heading">What Our Patients Say</h2>
@@ -373,11 +378,11 @@
       <div class="grid md:grid-cols-2 gap-8">
         <div class="glass-panel p-6 rounded-2xl space-y-3">
           <p class="text-xs italic text-[#D1D5DB]">"The auto-refill courier program has been a lifesaver. My blood pressure prescriptions arrive on my porch 3 days before my old bottles empty. It's completely hassle-free."</p>
-          <h5 class="text-xs font-heading font-medium text-[#EC4899]">Alice Greenwood — Denver Patient</h5>
+          <h5 class="text-xs font-heading font-medium text-[#D4B28C]">Alice Greenwood — Denver Patient</h5>
         </div>
         <div class="glass-panel p-6 rounded-2xl space-y-3">
           <p class="text-xs italic text-[#D1D5DB]">"Having sensitive diabetes vials shipped in insulated, cold-chain monitored boxes has solved my medical safety concerns. The portal updates temperature logs at every checkpoint."</p>
-          <h5 class="text-xs font-heading font-medium text-[#8B5CF6]">Robert Jenkins — Chronic Care Subscriber</h5>
+          <h5 class="text-xs font-heading font-medium text-[#D38B8B]">Robert Jenkins — Chronic Care Subscriber</h5>
         </div>
       </div>
     </div>
@@ -393,7 +398,7 @@
       <!-- Brand column -->
       <div class="md:col-span-4 space-y-4">
         <a class="brand-logo flex items-center gap-2" href="index.html">
-          <i class="fa-solid fa-prescription-bottle-medical text-[#EC4899]"></i>
+          <i class="fa-solid fa-prescription-bottle-medical text-[#D4B28C]"></i>
           <span>HEALTH <span class="brand-green">STORE</span></span>
         </a>
         <p class="text-xs leading-relaxed text-[#9CA3AF] max-w-sm">
@@ -442,7 +447,7 @@
         <h5 class="text-white text-xs font-semibold uppercase tracking-wider">Pharmacy Information</h5>
         <ul class="space-y-3 text-xs text-[#9CA3AF] p-0 list-none">
           <li class="flex items-start gap-3">
-            <div class="w-7 h-7 rounded-lg bg-[#8B5CF6]/10 border border-[#8B5CF6]/20 flex items-center justify-center text-[#8B5CF6] shrink-0 mt-0.5">
+            <div class="w-7 h-7 rounded-lg bg-[#D38B8B]/10 border border-[#D38B8B]/20 flex items-center justify-center text-[#D38B8B] shrink-0 mt-0.5">
               <i class="fa-solid fa-location-dot text-xs text-center"></i>
             </div>
             <span class="leading-relaxed text-[#D1D5DB]">
@@ -451,7 +456,7 @@
             </span>
           </li>
           <li class="flex items-center gap-3">
-            <div class="w-7 h-7 rounded-lg bg-[#EC4899]/10 border border-[#EC4899]/20 flex items-center justify-center text-[#EC4899] shrink-0">
+            <div class="w-7 h-7 rounded-lg bg-[#D4B28C]/10 border border-[#D4B28C]/20 flex items-center justify-center text-[#D4B28C] shrink-0">
               <i class="fa-solid fa-phone text-xs text-center"></i>
             </div>
             <a href="tel:3035550140" class="text-[#D1D5DB] hover:text-white transition-colors text-decoration-none">
@@ -459,7 +464,7 @@
             </a>
           </li>
           <li class="flex items-center gap-3">
-            <div class="w-7 h-7 rounded-lg bg-[#F59E0B]/10 border border-[#F59E0B]/20 flex items-center justify-center text-[#F59E0B] shrink-0">
+            <div class="w-7 h-7 rounded-lg bg-[#E6C280]/10 border border-[#E6C280]/20 flex items-center justify-center text-[#E6C280] shrink-0">
               <i class="fa-solid fa-envelope text-xs text-center"></i>
             </div>
             <a href="mailto:care@healthstore.com" class="text-[#D1D5DB] hover:text-white transition-colors text-decoration-none">

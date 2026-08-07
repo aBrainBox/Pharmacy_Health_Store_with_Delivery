@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
   <!-- Glowing circle background -->
-  <circle cx="50" cy="50" r="45" fill="#10B981" opacity="0.1" />
-  <circle cx="50" cy="50" r="40" stroke="#10B981" stroke-width="4" />
+  <circle cx="50" cy="50" r="45" fill="#D38B8B" opacity="0.1" />
+  <circle cx="50" cy="50" r="40" stroke="#D38B8B" stroke-width="4" />
   <!-- Medical Cross Path -->
-  <path d="M42 22 H58 V42 H78 V58 H58 V78 H42 V58 H22 V42 H42 Z" fill="#06B6D4" stroke="#10B981" stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M42 22 H58 V42 H78 V58 H58 V78 H42 V58 H22 V42 H42 Z" fill="#D4B28C" stroke="#D38B8B" stroke-width="2.5" stroke-linejoin="round" />
 </svg>

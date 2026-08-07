@@ -2,15 +2,15 @@
 
 /* CSS Variables */
 :root {
-  --bg-color: #0B0F19;
-  --card-bg: rgba(17, 24, 39, 0.7);
-  --card-bg-solid: #111827;
+  --bg-color: #1C1817;
+  --card-bg: rgba(35, 30, 29, 0.7);
+  --card-bg-solid: #231E1D;
   --card-border: rgba(255, 255, 255, 0.08);
-  --primary: #8B5CF6;
+  --primary: #D38B8B;
   /* Premium Emerald Green */
-  --secondary: #EC4899;
+  --secondary: #D4B28C;
   /* Electric Cyan */
-  --accent: #F59E0B;
+  --accent: #E6C280;
   --text-primary: #F3F4F6;
   --text-secondary: #D1D5DB;
   --text-muted: #9CA3AF;
@@ -21,18 +21,18 @@
 
 /* Light Mode Overrides */
 [data-theme="light"] {
-  --bg-color: #F9FAFB;
-  --card-bg: rgba(243, 244, 246, 0.7);
+  --bg-color: #FAF6F0;
+  --card-bg: rgba(255, 255, 255, 0.7);
   --card-bg-solid: #FFFFFF;
-  --card-border: rgba(0, 0, 0, 0.08);
-  --primary: #7C3AED;
+  --card-border: rgba(179, 83, 83, 0.15);
+  --primary: #B35353;
   /* Premium Dark Green */
-  --secondary: #DB2777;
+  --secondary: #B58D63;
   /* Electric Cyan */
-  --accent: #D97706;
-  --text-primary: #111827;
-  --text-secondary: #374151;
-  --text-muted: #6B7280;
+  --accent: #C39A5D;
+  --text-primary: #3C2F2F;
+  --text-secondary: #6D5C5C;
+  --text-muted: #9E8E8E;
 }
 
 /* Global Reset & Base */
@@ -134,7 +134,7 @@ button,
 }
 
 .glass-navbar {
-  background: rgba(11, 15, 25, 0.75);
+  background: rgba(28, 24, 23, 0.75);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-b: 1px solid var(--card-border);
@@ -151,17 +151,17 @@ button,
 
 .glass-card-hover:hover {
   transform: translateY(-5px);
-  border-color: rgba(139, 92, 246, 0.4);
-  box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.3);
+  border-color: rgba(211, 139, 139, 0.4);
+  box-shadow: 0 10px 30px -10px rgba(211, 139, 139, 0.3);
 }
 
 /* Glow Effects */
 .text-glow-primary {
-  text-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+  text-shadow: 0 0 10px rgba(211, 139, 139, 0.5);
 }
 
 .text-glow-secondary {
-  text-shadow: 0 0 10px rgba(236, 72, 153, 0.5);
+  text-shadow: 0 0 10px rgba(212, 178, 140, 0.5);
 }
 
 .glow-btn-primary {
@@ -171,7 +171,7 @@ button,
 }
 
 .glow-btn-primary:hover {
-  box-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+  box-shadow: 0 0 20px rgba(211, 139, 139, 0.6);
 }
 
 /* Background Gradients Orbs */
@@ -264,7 +264,7 @@ button,
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+  box-shadow: 0 4px 12px rgba(211, 139, 139, 0.4);
   opacity: 0;
   visibility: hidden;
   transition: all 0.3s ease;
@@ -279,7 +279,7 @@ button,
 .back-to-top:hover {
   transform: translateY(-3px);
   background: var(--secondary);
-  box-shadow: 0 6px 16px rgba(236, 72, 153, 0.4);
+  box-shadow: 0 6px 16px rgba(212, 178, 140, 0.4);
 }
 
 /* Pulse animation for active highlights */
@@ -305,26 +305,26 @@ button,
   color: var(--text-primary) !important;
 }
 
-[data-theme="light"] .bg-\[\#0B0F19\],
-[data-theme="light"] .bg-\[\#0B0F19\]\/60,
-[data-theme="light"] .bg-\[\#0B0F19\]\/80,
-[data-theme="light"] .bg-\[\#0B0F19\]\/40 {
+[data-theme="light"] .bg-\[\#1C1817\],
+[data-theme="light"] .bg-\[\#1C1817\]\/60,
+[data-theme="light"] .bg-\[\#1C1817\]\/80,
+[data-theme="light"] .bg-\[\#1C1817\]\/40 {
   background-color: var(--bg-color) !important;
 }
 
-[data-theme="light"] .bg-\[\#111827\],
-[data-theme="light"] .bg-\[\#111827\]\/30,
-[data-theme="light"] .bg-\[\#111827\]\/40,
-[data-theme="light"] .bg-\[\#111827\]\/60,
-[data-theme="light"] .bg-\[\#111827\]\/80,
-[data-theme="light"] .bg-\[\#111827\]\/90 {
+[data-theme="light"] .bg-\[\#231E1D\],
+[data-theme="light"] .bg-\[\#231E1D\]\/30,
+[data-theme="light"] .bg-\[\#231E1D\]\/40,
+[data-theme="light"] .bg-\[\#231E1D\]\/60,
+[data-theme="light"] .bg-\[\#231E1D\]\/80,
+[data-theme="light"] .bg-\[\#231E1D\]\/90 {
   background-color: var(--card-bg-solid) !important;
   border-color: var(--card-border) !important;
 }
 
-[data-theme="light"] .bg-\[\#1F2937\],
-[data-theme="light"] .bg-\[\#1F2937\]\/40,
-[data-theme="light"] .bg-\[\#1F2937\]\/80 {
+[data-theme="light"] .bg-\[\#2D2725\],
+[data-theme="light"] .bg-\[\#2D2725\]\/40,
+[data-theme="light"] .bg-\[\#2D2725\]\/80 {
   background-color: var(--card-bg-solid) !important;
 }
 
@@ -341,63 +341,63 @@ button,
   color: var(--text-muted) !important;
 }
 
-.text-\[\#EC4899\] {
+.text-\[\#D4B28C\] {
   color: var(--secondary) !important;
 }
 
-.hover\:text-\[\#EC4899\]:hover {
+.hover\:text-\[\#D4B28C\]:hover {
   color: var(--secondary) !important;
 }
 
-.border-\[\#EC4899\] {
+.border-\[\#D4B28C\] {
   border-color: var(--secondary) !important;
 }
 
-.bg-\[\#EC4899\] {
+.bg-\[\#D4B28C\] {
   background-color: var(--secondary) !important;
 }
 
-.bg-\[\#EC4899\]\/20 {
-  background-color: rgba(236, 72, 153, 0.15) !important;
+.bg-\[\#D4B28C\]\/20 {
+  background-color: rgba(212, 178, 140, 0.15) !important;
 }
 
-[data-theme="light"] .bg-\[\#EC4899\]\/20 {
+[data-theme="light"] .bg-\[\#D4B28C\]\/20 {
   background-color: rgba(8, 145, 178, 0.15) !important;
 }
 
-.text-\[\#8B5CF6\] {
+.text-\[\#D38B8B\] {
   color: var(--primary) !important;
 }
 
-.hover\:text-\[\#8B5CF6\]:hover {
+.hover\:text-\[\#D38B8B\]:hover {
   color: var(--primary) !important;
 }
 
-.border-\[\#8B5CF6\] {
+.border-\[\#D38B8B\] {
   border-color: var(--primary) !important;
 }
 
-.bg-\[\#8B5CF6\] {
+.bg-\[\#D38B8B\] {
   background-color: var(--primary) !important;
 }
 
-.bg-\[\#8B5CF6\]\/10 {
-  background-color: rgba(139, 92, 246, 0.08) !important;
+.bg-\[\#D38B8B\]\/10 {
+  background-color: rgba(211, 139, 139, 0.08) !important;
 }
 
-[data-theme="light"] .bg-\[\#8B5CF6\]\/10 {
+[data-theme="light"] .bg-\[\#D38B8B\]\/10 {
   background-color: rgba(5, 150, 105, 0.08) !important;
 }
 
-.bg-\[\#8B5CF6\]\/20 {
-  background-color: rgba(139, 92, 246, 0.15) !important;
+.bg-\[\#D38B8B\]\/20 {
+  background-color: rgba(211, 139, 139, 0.15) !important;
 }
 
-[data-theme="light"] .bg-\[\#8B5CF6\]\/20 {
+[data-theme="light"] .bg-\[\#D38B8B\]\/20 {
   background-color: rgba(5, 150, 105, 0.15) !important;
 }
 
-.bg-\[\#8B5CF6\]\/90:hover {
+.bg-\[\#D38B8B\]\/90:hover {
   background-color: var(--primary) !important;
   filter: brightness(1.1);
 }
@@ -410,20 +410,20 @@ button,
 
 /* Premium CTA Button Hover Transitions & Scale effects */
 a[href="register.html"],
-a.bg-\[\#8B5CF6\],
-button.bg-\[\#8B5CF6\],
+a.bg-\[\#D38B8B\],
+button.bg-\[\#D38B8B\],
 button[type="submit"],
 .glow-btn-primary {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 a[href="register.html"]:hover,
-a.bg-\[\#8B5CF6\]:hover,
-button.bg-\[\#8B5CF6\]:hover,
+a.bg-\[\#D38B8B\]:hover,
+button.bg-\[\#D38B8B\]:hover,
 button[type="submit"]:hover,
 .glow-btn-primary:hover {
   transform: translateY(-2px) scale(1.03) !important;
-  box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.45) !important;
+  box-shadow: 0 10px 25px -5px rgba(211, 139, 139, 0.45) !important;
   filter: brightness(1.1) !important;
 }
 
@@ -435,8 +435,8 @@ button[type="submit"]:hover,
 .btn-secondary-hero:hover {
   transform: translateY(-2px) scale(1.03) !important;
   border-color: var(--primary) !important;
-  background-color: rgba(139, 92, 246, 0.1) !important;
-  box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.2) !important;
+  background-color: rgba(211, 139, 139, 0.1) !important;
+  box-shadow: 0 10px 25px -5px rgba(211, 139, 139, 0.2) !important;
   color: var(--text-primary) !important;
 }
 
@@ -481,26 +481,26 @@ nav a[href="register.html"]:hover,
 }
 
 /* Enforce white text on all primary CTA buttons (green buttons) in both themes */
-[data-theme] a.bg-\[\#8B5CF6\],
-[data-theme] button.bg-\[\#8B5CF6\],
+[data-theme] a.bg-\[\#D38B8B\],
+[data-theme] button.bg-\[\#D38B8B\],
 [data-theme] .glow-btn-primary,
-[data-theme="light"] a.bg-\[\#8B5CF6\],
-[data-theme="light"] button.bg-\[\#8B5CF6\],
+[data-theme="light"] a.bg-\[\#D38B8B\],
+[data-theme="light"] button.bg-\[\#D38B8B\],
 [data-theme="light"] .glow-btn-primary,
-a.bg-\[\#8B5CF6\],
-button.bg-\[\#8B5CF6\],
+a.bg-\[\#D38B8B\],
+button.bg-\[\#D38B8B\],
 .glow-btn-primary {
   color: #FFFFFF !important;
 }
 
-[data-theme] a.bg-\[\#8B5CF6\]:hover,
-[data-theme] button.bg-\[\#8B5CF6\]:hover,
+[data-theme] a.bg-\[\#D38B8B\]:hover,
+[data-theme] button.bg-\[\#D38B8B\]:hover,
 [data-theme] .glow-btn-primary:hover,
-[data-theme="light"] a.bg-\[\#8B5CF6\]:hover,
-[data-theme="light"] button.bg-\[\#8B5CF6\]:hover,
+[data-theme="light"] a.bg-\[\#D38B8B\]:hover,
+[data-theme="light"] button.bg-\[\#D38B8B\]:hover,
 [data-theme="light"] .glow-btn-primary:hover,
-a.bg-\[\#8B5CF6\]:hover,
-button.bg-\[\#8B5CF6\]:hover,
+a.bg-\[\#D38B8B\]:hover,
+button.bg-\[\#D38B8B\]:hover,
 .glow-btn-primary:hover {
   color: #FFFFFF !important;
 }
@@ -565,7 +565,7 @@ button.bg-\[\#8B5CF6\]:hover,
   color: #FFFFFF !important;
   background-color: var(--secondary) !important;
   border-color: var(--secondary) !important;
-  box-shadow: 0 6px 20px rgba(236, 72, 153, 0.45), 0 0 0 3px rgba(236, 72, 153, 0.12);
+  box-shadow: 0 6px 20px rgba(212, 178, 140, 0.45), 0 0 0 3px rgba(212, 178, 140, 0.12);
 }
 
 /* Light mode hover — keep white icon text legible */
@@ -1031,7 +1031,7 @@ a[href*="login"]:hover {
 /* Premium Footer Container */
 .premium-footer {
   position: relative;
-  background: linear-gradient(180deg, rgba(17, 24, 39, 0.98) 0%, rgba(11, 15, 25, 1) 100%) !important;
+  background: linear-gradient(180deg, rgba(35, 30, 29, 0.98) 0%, rgba(28, 24, 23, 1) 100%) !important;
   border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
   overflow: hidden;
 }
@@ -1345,7 +1345,7 @@ footer .grid>div .flex.w-7.h-7 i {
 }
 
 /* Specifically for primary cyan-colored register/login bottom links */
-.auth-card a.text-\[\#EC4899\]:hover {
+.auth-card a.text-\[\#D4B28C\]:hover {
   color: var(--primary) !important;
   /* Hover to premium brand green */
 }
@@ -1481,7 +1481,8 @@ footer .grid>div .flex.w-7.h-7 i {
 
 #mobile-menu button:hover,
 #mobile-menu a:hover {
-  background-color: rgba(255, 255, 255, 0.08) !important; /* Dark mode hover */
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  /* Dark mode hover */
   color: #FFFFFF !important;
 }
 
@@ -1492,21 +1493,22 @@ footer .grid>div .flex.w-7.h-7 i {
 
 [data-theme="light"] #mobile-menu button:hover,
 [data-theme="light"] #mobile-menu a:hover {
-  background-color: rgba(0, 0, 0, 0.06) !important; /* Light mode hover */
+  background-color: rgba(0, 0, 0, 0.06) !important;
+  /* Light mode hover */
   color: var(--text-primary) !important;
 }
 
 /* Active highlighting state for mobile menu navigation links */
 .mobile-nav-link.active {
-  background-color: rgba(139, 92, 246, 0.15) !important;
-  border-left: 3px solid #8B5CF6 !important;
-  color: #8B5CF6 !important;
+  background-color: rgba(211, 139, 139, 0.15) !important;
+  border-left: 3px solid #D38B8B !important;
+  color: #D38B8B !important;
 }
 
 [data-theme="light"] .mobile-nav-link.active {
   background-color: rgba(5, 150, 105, 0.1) !important;
-  border-left: 3px solid #7C3AED !important;
-  color: #7C3AED !important;
+  border-left: 3px solid #B35353 !important;
+  color: #B35353 !important;
 }
 
 /* ==========================================================================
@@ -1551,19 +1553,19 @@ footer .grid>div .flex.w-7.h-7 i {
    ========================================================================== */
 .glass-panel .table-dark.table-hover tbody tr:hover,
 .glass-panel .table-dark.table-hover tbody tr:hover td {
-  background-color: rgba(139, 92, 246, 0.12) !important;
+  background-color: rgba(211, 139, 139, 0.12) !important;
   /* Visible green tint instead of near-black */
 }
 
 /* Keep rank numbers cyan on hover */
-.glass-panel .table-dark.table-hover tbody tr:hover td.text-\[\#EC4899\],
-.glass-panel .table-dark.table-hover tbody tr:hover td .text-\[\#EC4899\] {
-  color: #EC4899 !important;
+.glass-panel .table-dark.table-hover tbody tr:hover td.text-\[\#D4B28C\],
+.glass-panel .table-dark.table-hover tbody tr:hover td .text-\[\#D4B28C\] {
+  color: #D4B28C !important;
 }
 
 /* Keep efficiency percentages amber on hover */
-.glass-panel .table-dark.table-hover tbody tr:hover td.text-\[\#F59E0B\] {
-  color: #F59E0B !important;
+.glass-panel .table-dark.table-hover tbody tr:hover td.text-\[\#E6C280\] {
+  color: #E6C280 !important;
 }
 
 /* Keep hub names white on hover */
@@ -1575,12 +1577,12 @@ footer .grid>div .flex.w-7.h-7 i {
 /* Specifically keep the cyan rank and energy savings text visible */
 .glass-panel .table-dark.table-hover tbody tr:hover td:first-child,
 .glass-panel .table-dark.table-hover tbody tr:hover td:last-child {
-  color: #EC4899 !important;
+  color: #D4B28C !important;
 }
 
 /* Peak efficiency column (amber) */
 .glass-panel .table-dark.table-hover tbody tr:hover td:nth-child(3) {
-  color: #F59E0B !important;
+  color: #E6C280 !important;
 }
 
 /* ==========================================================================
@@ -1595,8 +1597,8 @@ footer .grid>div .flex.w-7.h-7 i {
 
   /* Make each named column span exactly 1 of the 2 new columns */
   /* Make each named column span exactly 1 of the 2 new columns */
-  .premium-footer .grid.md\:grid-cols-12 > div.md\:col-span-4,
-  .premium-footer .grid.md\:grid-cols-12 > div.md\:col-span-2 {
+  .premium-footer .grid.md\:grid-cols-12>div.md\:col-span-4,
+  .premium-footer .grid.md\:grid-cols-12>div.md\:col-span-2 {
     grid-column: span 1 !important;
   }
 }
@@ -1625,9 +1627,9 @@ header .brand-logo {
   color: var(--secondary) !important;
 }
 
-[data-theme="light"] .premium-footer .brand-logo > span,
-.premium-footer .brand-logo > span,
-.brand-logo > span {
+[data-theme="light"] .premium-footer .brand-logo>span,
+.premium-footer .brand-logo>span,
+.brand-logo>span {
   color: var(--secondary) !important;
 }
 
@@ -1646,13 +1648,13 @@ header .brand-logo .brand-green {
 
 /* ==========================================================================
    FIX 2: Mobile & Tablet Hamburger Menu — Active State Highlighting
-   The JS sets text-[#EC4899] on the active link, but needs a visible
+   The JS sets text-[#D4B28C] on the active link, but needs a visible
    background highlight to be noticeable inside the dropdown menu.
    ========================================================================== */
 
 /* Active link in the public site mobile menu */
-#mobile-menu a.text-\[\#EC4899\] {
-  background-color: rgba(236, 72, 153, 0.12) !important;
+#mobile-menu a.text-\[\#D4B28C\] {
+  background-color: rgba(212, 178, 140, 0.12) !important;
   border-radius: 0.5rem !important;
   border-left: 3px solid var(--secondary) !important;
   padding-left: 0.75rem !important;
@@ -1661,7 +1663,7 @@ header .brand-logo .brand-green {
   color: var(--secondary) !important;
 }
 
-[data-theme="light"] #mobile-menu a.text-\[\#EC4899\] {
+[data-theme="light"] #mobile-menu a.text-\[\#D4B28C\] {
   background-color: rgba(8, 145, 178, 0.1) !important;
   border-left-color: var(--secondary) !important;
   color: var(--secondary) !important;
@@ -1705,6 +1707,7 @@ header .brand-logo .brand-green {
    ========================================================================== */
 
 @media (max-width: 480px) {
+
   /* Target the date/time grid in the booking form */
   section .glass-panel form .grid.grid-cols-2.gap-4 {
     grid-template-columns: 1fr !important;
@@ -1727,8 +1730,8 @@ header .brand-logo .brand-green {
    ========================================================================== */
 
 /* Make the aside sidebar stick to the top of the viewport */
-body > aside,
-.min-h-screen.flex.lg\:flex-row > aside {
+body>aside,
+.min-h-screen.flex.lg\:flex-row>aside {
   position: sticky !important;
   top: 0 !important;
   height: 100vh !important;
@@ -1744,19 +1747,19 @@ body > aside,
 
 /* The sidebar wrapper space-y-8 must be flex-grow so the logout area
    remains pinned to the bottom across ALL panel views */
-aside > div.space-y-8 {
+aside>div.space-y-8 {
   display: flex !important;
   flex-direction: column !important;
   flex: 1 !important;
   min-height: 0 !important;
 }
 
-aside > div.space-y-8 > nav.space-y-1 {
+aside>div.space-y-8>nav.space-y-1 {
   flex: 1 !important;
 }
 
 /* The user/logout row at the bottom of the sidebar */
-aside > div.flex.items-center.gap-3.border-t {
+aside>div.flex.items-center.gap-3.border-t {
   flex-shrink: 0 !important;
   margin-top: auto !important;
 }
@@ -1767,8 +1770,9 @@ aside > div.flex.items-center.gap-3.border-t {
    ========================================================================== */
 
 @media (max-width: 640px) {
+
   /* Stack pie chart and legend vertically */
-  #panel-progress .h-64 > .w-full.h-full.flex.items-center.justify-center {
+  #panel-progress .h-64>.w-full.h-full.flex.items-center.justify-center {
     flex-direction: column !important;
     align-items: center !important;
     gap: 1rem !important;
@@ -1792,7 +1796,7 @@ aside > div.flex.items-center.gap-3.border-t {
     gap: 0.35rem 0.75rem !important;
   }
 
-  #panel-progress .ml-6.space-y-2 > div {
+  #panel-progress .ml-6.space-y-2>div {
     margin: 0 !important;
   }
 
@@ -1826,7 +1830,7 @@ aside > div.flex.items-center.gap-3.border-t {
 
 [data-theme="light"] .glass-navbar .group .absolute a:hover {
   color: var(--secondary) !important;
-  background-color: rgba(139, 92, 246, 0.08) !important;
+  background-color: rgba(211, 139, 139, 0.08) !important;
 }
 
 /* 3. Dark Theme Dropdown Menu Links */
@@ -1860,7 +1864,7 @@ header .dropdown-item,
 header .dropdown-item:hover,
 .dropdown-item:hover {
   color: var(--text-primary) !important;
-  background-color: rgba(139, 92, 246, 0.1) !important;
+  background-color: rgba(211, 139, 139, 0.1) !important;
 }
 
 /* 6. Dark Theme Settings Items Highlight Visibility */
@@ -1893,7 +1897,7 @@ header #settings-dropdown:hover,
 header #settings-dropdown-mobile:hover,
 .dropdown #settings-dropdown:hover {
   color: var(--text-primary) !important;
-  background-color: rgba(139, 92, 246, 0.08) !important;
+  background-color: rgba(211, 139, 139, 0.08) !important;
 }
 
 /* Settings Gear Icon specifically inside the button */
@@ -1926,7 +1930,8 @@ header #settings-dropdown-mobile:hover i,
 }
 
 #mobile-menu a.mobile-signup-btn {
-  width: 9rem !important; /* Reduces from w-48 (12rem) to 9rem (144px) */
+  width: 9rem !important;
+  /* Reduces from w-48 (12rem) to 9rem (144px) */
 }
 
 /* ==========================================================================
@@ -1970,7 +1975,7 @@ footer .social-icon-btn:hover i,
   flex-direction: column !important;
   align-items: stretch !important;
   gap: 0.5rem !important;
-  background-color: rgba(17, 24, 39, 0.9) !important;
+  background-color: rgba(35, 30, 29, 0.9) !important;
   backdrop-filter: blur(20px) !important;
   -webkit-backdrop-filter: blur(20px) !important;
   border-bottom: 1px solid var(--card-border) !important;
@@ -2009,7 +2014,7 @@ footer .social-icon-btn:hover i,
 /* Link hover animation */
 #mobile-menu a:hover {
   color: var(--secondary) !important;
-  background-color: rgba(139, 92, 246, 0.1) !important;
+  background-color: rgba(211, 139, 139, 0.1) !important;
   transform: translateX(8px) !important;
 }
 
@@ -2056,8 +2061,8 @@ footer .social-icon-btn:hover i,
 }
 
 /* Active menu item highlighting */
-#mobile-menu a.text-\[\#EC4899\] {
-  background: linear-gradient(90deg, rgba(236, 72, 153, 0.15) 0%, rgba(236, 72, 153, 0.02) 100%) !important;
+#mobile-menu a.text-\[\#D4B28C\] {
+  background: linear-gradient(90deg, rgba(212, 178, 140, 0.15) 0%, rgba(212, 178, 140, 0.02) 100%) !important;
   border-left: 4px solid var(--secondary) !important;
   padding-left: 1.25rem !important;
   color: var(--secondary) !important;
@@ -2065,21 +2070,21 @@ footer .social-icon-btn:hover i,
   transform: none !important;
 }
 
-[dir="rtl"] #mobile-menu a.text-\[\#EC4899\] {
+[dir="rtl"] #mobile-menu a.text-\[\#D4B28C\] {
   border-left: none !important;
   border-right: 4px solid var(--secondary) !important;
   padding-left: 1.25rem !important;
   padding-right: 1.25rem !important;
-  background: linear-gradient(270deg, rgba(236, 72, 153, 0.15) 0%, rgba(236, 72, 153, 0.02) 100%) !important;
+  background: linear-gradient(270deg, rgba(212, 178, 140, 0.15) 0%, rgba(212, 178, 140, 0.02) 100%) !important;
 }
 
-[data-theme="light"] #mobile-menu a.text-\[\#EC4899\] {
-  background: linear-gradient(90deg, rgba(236, 72, 153, 0.1) 0%, rgba(236, 72, 153, 0.01) 100%) !important;
+[data-theme="light"] #mobile-menu a.text-\[\#D4B28C\] {
+  background: linear-gradient(90deg, rgba(212, 178, 140, 0.1) 0%, rgba(212, 178, 140, 0.01) 100%) !important;
 }
 
 /* Nested sub-menu containing Medicines, Prescriptions, Health Blog */
 #mobile-menu .border-l {
-  border-left: 2px solid rgba(139, 92, 246, 0.3) !important;
+  border-left: 2px solid rgba(211, 139, 139, 0.3) !important;
   padding-left: 0.75rem !important;
   margin-left: 1.5rem !important;
   margin-top: 0.35rem !important;
@@ -2093,7 +2098,7 @@ footer .social-icon-btn:hover i,
 
 [dir="rtl"] #mobile-menu .border-l {
   border-left: none !important;
-  border-right: 2px solid rgba(139, 92, 246, 0.3) !important;
+  border-right: 2px solid rgba(211, 139, 139, 0.3) !important;
   padding-left: 0 !important;
   padding-right: 0.75rem !important;
   margin-left: 0 !important;
@@ -2153,7 +2158,7 @@ footer .social-icon-btn:hover i,
 }
 
 #mobile-menu .dropdown button:hover {
-  background-color: rgba(139, 92, 246, 0.08) !important;
+  background-color: rgba(211, 139, 139, 0.08) !important;
   color: var(--secondary) !important;
 }
 
@@ -2181,7 +2186,7 @@ footer .social-icon-btn:hover i,
   position: relative !important;
   float: none !important;
   margin-top: 0.5rem !important;
-  background-color: rgba(17, 24, 39, 0.4) !important;
+  background-color: rgba(35, 30, 29, 0.4) !important;
   border: 1px solid var(--card-border) !important;
   border-radius: 0.75rem !important;
   box-shadow: none !important;
@@ -2207,7 +2212,7 @@ footer .social-icon-btn:hover i,
 
 #mobile-menu .dropdown-item:hover {
   color: var(--secondary) !important;
-  background-color: rgba(139, 92, 246, 0.08) !important;
+  background-color: rgba(211, 139, 139, 0.08) !important;
 }
 
 #mobile-menu .dropdown-item i {
@@ -2233,14 +2238,467 @@ footer .social-icon-btn:hover i,
   margin-top: 0.75rem !important;
   text-align: center !important;
   align-self: stretch !important;
-  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3) !important;
+  box-shadow: 0 4px 15px rgba(211, 139, 139, 0.3) !important;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
   text-decoration: none !important;
 }
 
 #mobile-menu a.mobile-signup-btn:hover {
-  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5) !important;
+  box-shadow: 0 6px 20px rgba(211, 139, 139, 0.5) !important;
   transform: translateY(-1px) !important;
   opacity: 1 !important;
   color: #FFFFFF !important;
+}
+
+/* ==========================================================================
+   FIX 3: Settings Dropdown Premium Glassmorphism & Color Fixes
+   ========================================================================== */
+
+/* Toggle Button styling */
+#settings-dropdown,
+#settings-dropdown-mobile {
+  border: 1px solid var(--card-border) !important;
+  background: var(--card-bg) !important;
+  color: var(--text-primary) !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+}
+
+#settings-dropdown:hover,
+#settings-dropdown-mobile:hover {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: #1C1817 !important;
+}
+
+#settings-dropdown i,
+#settings-dropdown-mobile i {
+  color: var(--text-secondary) !important;
+}
+
+#settings-dropdown:hover i,
+#settings-dropdown-mobile:hover i {
+  color: #1C1817 !important;
+}
+
+/* Dropdown Menu Container */
+.dropdown-menu {
+  background: rgba(35, 30, 29, 0.9) !important; /* glassmorphism dark */
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid var(--card-border) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+  border-radius: 12px !important;
+  padding: 8px !important;
+  min-width: 180px !important;
+  z-index: 1050 !important;
+}
+
+[data-theme="light"] .dropdown-menu {
+  background: rgba(255, 255, 255, 0.95) !important; /* glassmorphism light */
+  border-color: rgba(179, 83, 83, 0.15) !important;
+  box-shadow: 0 10px 30px rgba(179, 83, 83, 0.15) !important;
+}
+
+/* Dropdown items */
+.dropdown-item {
+  color: var(--text-secondary) !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  border-radius: 8px !important;
+  padding: 8px 12px !important;
+  transition: all 0.2s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  background: transparent !important;
+  cursor: pointer !important;
+}
+
+.dropdown-item:hover {
+  background: var(--primary) !important;
+  color: #1C1817 !important;
+}
+
+[data-theme="light"] .dropdown-item:hover {
+  color: #FFFFFF !important;
+}
+
+/* Ensure the icon color inside theme dropdown items stays correct */
+.dropdown-item i {
+  color: var(--secondary) !important; /* beige/accent icon */
+  font-size: 0.85rem !important;
+  transition: all 0.2s ease !important;
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+}
+
+.dropdown-item:hover i {
+  color: #1C1817 !important;
+}
+
+[data-theme="light"] .dropdown-item:hover i {
+  color: #FFFFFF !important;
+}
+
+/* ==========================================================================
+   FIX 4: Comprehensive RTL (Right-to-Left) Direction Alignment Overrides
+   ========================================================================== */
+[dir="rtl"] {
+  text-align: right !important;
+}
+
+/* Fix text alignments */
+[dir="rtl"] .text-left,
+[dir="rtl"] .text-start,
+[dir="rtl"] .sidebar-link,
+[dir="rtl"] button:not(.btn-close),
+[dir="rtl"] .dropdown-item,
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4, [dir="rtl"] h5, [dir="rtl"] h6, [dir="rtl"] p, [dir="rtl"] span, [dir="rtl"] a {
+  text-align: right !important;
+}
+
+[dir="rtl"] .text-right,
+[dir="rtl"] .text-end {
+  text-align: left !important;
+}
+
+/* Fix margins/paddings that aren't logical in Tailwind (left/right overrides) */
+[dir="rtl"] .ml-auto {
+  margin-right: auto !important;
+  margin-left: 0 !important;
+}
+
+[dir="rtl"] .mr-auto {
+  margin-left: auto !important;
+  margin-right: 0 !important;
+}
+
+[dir="rtl"] .mr-2 {
+  margin-left: 0.5rem !important;
+  margin-right: 0 !important;
+}
+
+[dir="rtl"] .ml-2 {
+  margin-right: 0.5rem !important;
+  margin-left: 0 !important;
+}
+
+[dir="rtl"] .mr-4 {
+  margin-left: 1rem !important;
+  margin-right: 0 !important;
+}
+
+[dir="rtl"] .ml-4 {
+  margin-right: 1rem !important;
+  margin-left: 0 !important;
+}
+
+/* Specificity overrides to ensure elements with forced text-align: left align to the right in RTL mode */
+[dir="rtl"] section ul,
+[dir="rtl"] section ol,
+[dir="rtl"] .glass-panel:not(.auth-card):not(header):not(aside):not(nav):not(footer) li,
+[dir="rtl"] .card:not(.auth-card) li,
+[dir="rtl"] [class*="card"]:not(.auth-card) li,
+[dir="rtl"] section li,
+[dir="rtl"] .glass-panel:not(.auth-card):not(header):not(aside):not(nav):not(footer) .space-y-2:has(.fa-check),
+[dir="rtl"] .card:not(.auth-card) .space-y-2:has(.fa-check),
+[dir="rtl"] [class*="card"]:not(.auth-card) .space-y-2:has(.fa-check),
+[dir="rtl"] .glass-panel:not(.auth-card):not(header):not(aside):not(nav):not(footer) .space-y-3:has(.fa-check),
+[dir="rtl"] .card:not(.auth-card) .space-y-3:has(.fa-check),
+[dir="rtl"] [class*="card"]:not(.auth-card) .space-y-3:has(.fa-check),
+[dir="rtl"] .glass-panel:not(.auth-card):not(header):not(aside):not(nav):not(footer) .space-y-2:has(.fa-check)>*,
+[dir="rtl"] .card:not(.auth-card) .space-y-2:has(.fa-check)>*,
+[dir="rtl"] [class*="card"]:not(.auth-card) .space-y-2:has(.fa-check)>*,
+[dir="rtl"] .glass-panel:not(.auth-card):not(header):not(aside):not(nav):not(footer) .space-y-3:has(.fa-check)>*,
+[dir="rtl"] .card:not(.auth-card) .space-y-3:has(.fa-check)>*,
+[dir="rtl"] [class*="card"]:not(.auth-card) .space-y-3:has(.fa-check)>*,
+[dir="rtl"] li i,
+[dir="rtl"] .space-y-2 i,
+[dir="rtl"] .space-y-3 i,
+[dir="rtl"] .auth-card,
+[dir="rtl"] .auth-card p:not(.font-heading),
+[dir="rtl"] .auth-card span:not(.font-heading),
+[dir="rtl"] .auth-card label,
+[dir="rtl"] .auth-card input,
+[dir="rtl"] .auth-card select,
+[dir="rtl"] .auth-card a:not(.font-heading),
+[dir="rtl"] .form-group *,
+[dir="rtl"] .form-label,
+[dir="rtl"] input,
+[dir="rtl"] select,
+[dir="rtl"] textarea,
+[dir="rtl"] label,
+[dir="rtl"] footer .grid>div,
+[dir="rtl"] footer .grid>div *,
+[dir="rtl"] #mobile-menu,
+[dir="rtl"] #mobile-menu a,
+[dir="rtl"] #mobile-menu .border-l,
+[dir="rtl"] #mobile-menu .border-l span.font-heading,
+[dir="rtl"] th,
+[dir="rtl"] td {
+  text-align: right !important;
+}
+
+/* Fix mobile menu hover translate direction under RTL */
+[dir="rtl"] #mobile-menu a:hover {
+  transform: translateX(-8px) !important;
+}
+
+/* Footer start alignment reset under RTL */
+[dir="rtl"] footer .grid>div .flex {
+  justify-content: flex-end !important;
+}
+
+/* Password Toggle Icon placement in RTL */
+[dir="rtl"] .password-toggle-btn {
+  right: auto !important;
+  left: 12px !important;
+}
+
+[dir="rtl"] input.pr-10 {
+  padding-right: 1rem !important;
+  padding-left: 2.5rem !important;
+}
+
+/* History Timeline RTL fixes */
+[dir="rtl"] .relative.border-l.ml-4.md\:ml-32 {
+  border-left: none !important;
+  border-right: 1px solid var(--card-border) !important;
+  margin-left: 0 !important;
+  margin-right: 1rem !important;
+}
+
+@media (min-width: 768px) {
+  [dir="rtl"] .relative.border-l.ml-4.md\:ml-32 {
+    margin-right: 8rem !important;
+  }
+}
+
+[dir="rtl"] .relative.pl-6.md\:pl-8 {
+  padding-left: 0 !important;
+  padding-right: 1.5rem !important;
+}
+
+@media (min-width: 768px) {
+  [dir="rtl"] .relative.pl-6.md\:pl-8 {
+    padding-right: 2rem !important;
+  }
+}
+
+[dir="rtl"] .absolute.-left-\[9px\] {
+  left: auto !important;
+  right: -9px !important;
+}
+
+[dir="rtl"] .absolute.left-\[-110px\] {
+  left: auto !important;
+  right: -110px !important;
+  text-align: left !important;
+}
+
+/* Specific elements flipping */
+[dir="rtl"] aside {
+  border-left: 1px solid var(--card-border) !important;
+  border-right: none !important;
+}
+
+[dir="rtl"] #scroll-progress {
+  left: auto !important;
+  right: 0 !important;
+}
+
+/* Flip positioning of absolute absolute badges/counters */
+[dir="rtl"] .absolute.top-3.left-3,
+[dir="rtl"] .absolute.top-3.left-4 {
+  left: auto !important;
+  right: 12px !important;
+}
+
+[dir="rtl"] .absolute.top-3.right-3 {
+  right: auto !important;
+  left: 12px !important;
+}
+
+/* Ensure form input elements align correctly */
+[dir="rtl"] input,
+[dir="rtl"] select,
+[dir="rtl"] textarea {
+  text-align: right !important;
+}
+
+/* ==========================================================================
+   FIX 5: Premium Contrast & Legibility Overrides
+   ========================================================================== */
+
+/* Force body text color to use CSS variables, overriding Tailwind's inline text color classes */
+body, 
+body.text-\[\#F3F4F6\],
+[data-theme="light"] body.text-\[\#F3F4F6\] {
+  color: var(--text-primary) !important;
+}
+
+/* Light mode generic text class overrides for premium contrast */
+[data-theme="light"] .text-\[\#D1D5DB\] {
+  color: var(--text-secondary) !important;
+}
+
+[data-theme="light"] .text-\[\#F3F4F6\] {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="light"] .text-\[\#9CA3AF\] {
+  color: var(--text-muted) !important;
+}
+
+[data-theme="light"] .text-gray-400 {
+  color: var(--text-muted) !important;
+}
+
+[data-theme="light"] .text-gray-300 {
+  color: var(--text-secondary) !important;
+}
+
+[data-theme="light"] :not(button):not(.btn):not(.hero-btn):not(.mobile-signup-btn).text-white {
+  color: var(--text-primary) !important;
+}
+
+/* Active page navigation indicator visibility override in Light Mode */
+[data-theme="light"] nav a.text-\[\#D4B28C\], 
+[data-theme="light"] #mobile-menu a.text-\[\#D4B28C\] {
+  color: var(--primary) !important;
+  font-weight: 550 !important;
+}
+
+/* Card background overrides in light mode */
+[data-theme="light"] .bg-\[\#231E1D\],
+[data-theme="light"] .bg-\[\#2D2725\] {
+  background-color: var(--card-bg-solid) !important;
+  border-color: var(--card-border) !important;
+}
+
+[data-theme="light"] .bg-\[\#231E1D\]\/60,
+[data-theme="light"] .bg-\[\#231E1D\]\/40,
+[data-theme="light"] .bg-\[\#231E1D\]\/80 {
+  background-color: var(--card-bg) !important;
+}
+
+/* Premium button override for modern contrast */
+.bg-\[\#D38B8B\] {
+  background-color: var(--primary) !important;
+  color: #1C1817 !important; /* dark text for contrast in dark mode */
+  font-weight: 550 !important;
+}
+
+.bg-\[\#D38B8B\]:hover {
+  opacity: 0.95 !important;
+}
+
+[data-theme="light"] .bg-\[\#D38B8B\] {
+  background-color: var(--primary) !important;
+  color: #FFFFFF !important; /* white text for contrast in light mode */
+}
+
+/* Outlined Sign Up button text color fix in light mode */
+a.border-\[\#D38B8B\] {
+  color: var(--text-primary) !important;
+  border-color: var(--primary) !important;
+  background-color: rgba(211, 139, 139, 0.12) !important;
+}
+
+a.border-\[\#D38B8B\]:hover {
+  background-color: var(--primary) !important;
+  color: #1C1817 !important;
+}
+
+[data-theme="light"] a.border-\[\#D38B8B\] {
+  color: var(--primary) !important;
+  background-color: rgba(179, 83, 83, 0.08) !important;
+}
+
+[data-theme="light"] a.border-\[\#D38B8B\]:hover {
+  background-color: var(--primary) !important;
+  color: #FFFFFF !important;
+}
+
+/* Premium Gradient Text overrides for Light Mode contrast */
+[data-theme="light"] .bg-gradient-to-r.from-\[\#D38B8B\].to-\[\#D4B28C\] {
+  background-image: linear-gradient(to right, var(--primary), var(--secondary)) !important;
+}
+
+[data-theme="light"] .text-glow-primary {
+  text-shadow: none !important;
+}
+
+/* Testimonial Carousel Controls Custom Styles */
+#testimonialCarousel .carousel-control-prev,
+#testimonialCarousel .carousel-control-next {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.8;
+  transition: all 0.3s ease;
+  position: absolute;
+  z-index: 10;
+}
+
+#testimonialCarousel .carousel-control-prev:hover,
+#testimonialCarousel .carousel-control-next:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.25);
+  opacity: 1;
+}
+
+#testimonialCarousel .carousel-control-prev {
+  left: 20px;
+}
+
+#testimonialCarousel .carousel-control-next {
+  right: 20px;
+}
+
+/* Light Theme overrides for the buttons */
+[data-theme="light"] #testimonialCarousel .carousel-control-prev,
+[data-theme="light"] #testimonialCarousel .carousel-control-next {
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: #3C2F2F !important;
+}
+
+[data-theme="light"] #testimonialCarousel .carousel-control-prev i,
+[data-theme="light"] #testimonialCarousel .carousel-control-next i {
+  color: #6D5C5C !important;
+}
+
+[data-theme="light"] #testimonialCarousel .carousel-control-prev:hover,
+[data-theme="light"] #testimonialCarousel .carousel-control-next:hover {
+  background: rgba(0, 0, 0, 0.1);
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive adjustment for tablet/mobile: move controls below the text to prevent interruption */
+@media (max-width: 767px) {
+  #testimonialCarousel {
+    padding-bottom: 72px !important;
+  }
+  
+  #testimonialCarousel .carousel-control-prev,
+  #testimonialCarousel .carousel-control-next {
+    top: auto;
+    bottom: 20px;
+    transform: none;
+  }
+  
+  #testimonialCarousel .carousel-control-prev {
+    left: calc(50% - 50px) !important;
+  }
+  
+  #testimonialCarousel .carousel-control-next {
+    right: calc(50% - 50px) !important;
+  }
 }

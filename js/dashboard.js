@@ -80,8 +80,8 @@ function initOverviewChart() {
       datasets: [{
         label: 'Orders Delivered',
         data: [12, 18, 14, 25, 29, 36],
-        borderColor: '#8B5CF6',
-        backgroundColor: 'rgba(139, 92, 246, 0.1)',
+        borderColor: '#D38B8B',
+        backgroundColor: 'rgba(211, 139, 139, 0.1)',
         borderWidth: 2,
         tension: 0.4,
         fill: true
@@ -118,8 +118,8 @@ function initProgressChart() {
       datasets: [{
         label: 'Prescriptions Filled',
         data: [15, 22, 19, 28, 35, 42],
-        borderColor: '#EC4899',
-        backgroundColor: 'rgba(236, 72, 153, 0.1)',
+        borderColor: '#D4B28C',
+        backgroundColor: 'rgba(212, 178, 140, 0.1)',
         borderWidth: 2,
         tension: 0.3,
         fill: true
@@ -135,7 +135,7 @@ function initProgressChart() {
           grid: { color: 'rgba(255,255,255,0.05)' },
           ticks: {
             color: '#9CA3AF',
-            callback: function(value) {
+            callback: function (value) {
               return value + ' rx';
             }
           }
@@ -167,7 +167,7 @@ function triggerQuickLog() {
 
 function submitClimbLog(event) {
   event.preventDefault();
-  
+
   const nameInput = document.getElementById('logRouteName'); // Medicine Name
   const gradeSelect = document.getElementById('logRouteGrade'); // Category
   const attemptsInput = document.getElementById('logRouteAttempts'); // Qty
@@ -185,7 +185,7 @@ function submitClimbLog(event) {
     <tr>
       <td class="py-3 px-4 text-gray-500">${today}</td>
       <td class="py-3 px-4 font-medium">${nameInput.value}</td>
-      <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-[#8B5CF6]/20 text-[#8B5CF6]">${gradeSelect.value}</span></td>
+      <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-[#D38B8B]/20 text-[#D38B8B]">${gradeSelect.value}</span></td>
       <td class="py-3 px-4 text-center">${attemptsInput.value}</td>
       <td class="py-3 px-4 text-right text-violet-400">$${price}</td>
     </tr>
@@ -215,13 +215,13 @@ function clickBadge(badgeTitle) {
 function unlockFiftyBadge() {
   const badge = document.getElementById('badge-50');
   const label = document.getElementById('badge-50-label');
-  
+
   if (badge && badge.classList.contains('badge-locked')) {
     badge.classList.remove('badge-locked');
     label.innerText = 'Unlocked';
     confetti({
       particleCount: 150,
-      colors: ['#F59E0B', '#8B5CF6']
+      colors: ['#E6C280', '#D38B8B']
     });
     alert('Congratulations! You unlocked the "Adherence Hero" badge milestone!');
   } else {

@@ -16,12 +16,17 @@
       theme: {
         extend: {
           colors: {
-            darkbg: '#0B0F19',
-            cardbg1: '#111827',
-            cardbg2: '#1F2937',
-            primary: '#8B5CF6',
-            secondary: '#EC4899',
-            accent: '#F59E0B',
+            darkbg: '#1C1817',
+            cardbg1: '#231E1D',
+            cardbg2: '#2D2725',
+            primary: '#D38B8B',
+            secondary: '#D4B28C',
+            accent: '#E6C280',
+            violet: {
+              400: '#D38B8B',
+              500: '#B35353',
+              600: '#B58D63',
+            }
           },
           fontFamily: {
             sans: ['DM Sans', 'sans-serif'],
@@ -37,7 +42,7 @@
   <link rel="stylesheet" href="css/custom.css">
 </head>
 
-<body class="bg-[#0B0F19] text-[#F3F4F6]">
+<body class="bg-[#1C1817] text-[#F3F4F6]">
 
   <!-- Scroll Progress -->
   <div id="scroll-progress"></div>
@@ -46,31 +51,31 @@
   <nav class="navbar navbar-expand-lg fixed-top glass-navbar py-3">
     <div class="container-fluid px-4 max-w-7xl mx-auto flex justify-between items-center">
       <a class="brand-logo flex items-center gap-2" href="index.html">
-        <i class="fa-solid fa-prescription-bottle-medical text-[#EC4899]"></i>
+        <i class="fa-solid fa-prescription-bottle-medical text-[#D4B28C]"></i>
         <span>HEALTH <span class="brand-green">STORE</span></span>
       </a>
 
       <!-- Desktop Links -->
       <div class="hidden lg:flex items-center gap-8">
-        <a class="text-[#D1D5DB] hover:text-[#EC4899] transition-colors" href="index.html">Home</a>
-        <a class="text-[#D1D5DB] hover:text-[#EC4899] transition-colors" href="home2.html">Home 2</a>
-        <a class="text-[#D1D5DB] hover:text-[#EC4899] transition-colors" href="about.html">About</a>
+        <a class="text-[#D1D5DB] hover:text-[#D4B28C] transition-colors" href="index.html">Home</a>
+        <a class="text-[#D1D5DB] hover:text-[#D4B28C] transition-colors" href="home2.html">Home 2</a>
+        <a class="text-[#D1D5DB] hover:text-[#D4B28C] transition-colors" href="about.html">About</a>
         
         <!-- Services Hover Dropdown -->
         <div class="relative group">
-          <button class="flex items-center gap-1 text-[#D1D5DB] hover:text-[#EC4899] transition-colors focus:outline-none py-2 font-medium">
+          <button class="flex items-center gap-1 text-[#D1D5DB] hover:text-[#D4B28C] transition-colors focus:outline-none py-2 font-medium">
             <span>Services</span>
             <i class="fa-solid fa-chevron-down text-[10px] transition-transform group-hover:rotate-180"></i>
           </button>
-          <div class="absolute left-0 mt-0 w-48 rounded-xl bg-[#111827]/95 border border-gray-800 shadow-2xl p-2 hidden group-hover:block hover:block transition-all z-50 backdrop-blur-md">
-            <a class="block px-4 py-2 text-xs text-[#D1D5DB] hover:text-[#EC4899] hover:bg-gray-800/50 rounded-lg transition-colors" href="programs.html">Medicines</a>
-            <a class="block px-4 py-2 text-xs text-[#D1D5DB] hover:text-[#EC4899] hover:bg-gray-800/50 rounded-lg transition-colors" href="coaching.html">Prescriptions</a>
-            <a class="block px-4 py-2 text-xs text-[#D1D5DB] hover:text-[#EC4899] hover:bg-gray-800/50 rounded-lg transition-colors" href="community.html">Health Blog</a>
+          <div class="absolute left-0 mt-0 w-48 rounded-xl bg-[#231E1D]/95 border border-gray-800 shadow-2xl p-2 hidden group-hover:block hover:block transition-all z-50 backdrop-blur-md">
+            <a class="block px-4 py-2 text-xs text-[#D1D5DB] hover:text-[#D4B28C] hover:bg-gray-800/50 rounded-lg transition-colors" href="programs.html">Medicines</a>
+            <a class="block px-4 py-2 text-xs text-[#D1D5DB] hover:text-[#D4B28C] hover:bg-gray-800/50 rounded-lg transition-colors" href="coaching.html">Prescriptions</a>
+            <a class="block px-4 py-2 text-xs text-[#D1D5DB] hover:text-[#D4B28C] hover:bg-gray-800/50 rounded-lg transition-colors" href="community.html">Health Blog</a>
           </div>
         </div>
 
-        <a class="text-[#D1D5DB] hover:text-[#EC4899] transition-colors" href="contact.html">Contact</a>
-        <a class="text-[#D1D5DB] hover:text-[#EC4899] transition-colors" href="dashboard.html">Dashboard</a>
+        <a class="text-[#D1D5DB] hover:text-[#D4B28C] transition-colors" href="contact.html">Contact</a>
+        <a class="text-[#D1D5DB] hover:text-[#D4B28C] transition-colors" href="dashboard.html">Dashboard</a>
       </div>
 
       <!-- Action Buttons -->
@@ -81,10 +86,10 @@
             id="settings-dropdown" data-bs-toggle="dropdown" aria-expanded="false" title="Settings">
             <i class="fa-solid fa-gear text-lg text-gray-300 transition-transform duration-500 hover:rotate-90"></i>
           </button>
-          <ul class="dropdown-menu dropdown-menu-end bg-[#111827] border border-gray-800 rounded-xl p-2 min-w-[160px] shadow-2xl" aria-labelledby="settings-dropdown">
+          <ul class="dropdown-menu dropdown-menu-end bg-[#231E1D] border border-gray-800 rounded-xl p-2 min-w-[160px] shadow-2xl" aria-labelledby="settings-dropdown">
             <li>
               <button id="theme-toggle" class="dropdown-item flex items-center gap-2 py-2 text-xs text-[#D1D5DB] hover:text-white rounded-lg transition-colors">
-                <i id="theme-icon" class="fa-regular fa-sun text-[#F59E0B] w-4 text-center"></i>
+                <i id="theme-icon" class="fa-regular fa-sun text-[#E6C280] w-4 text-center"></i>
                 <span>Theme</span>
               </button>
             </li>
@@ -97,7 +102,7 @@
           </ul>
         </div>
         <a href="register.html"
-          class="px-5 py-2 rounded-full border border-[#8B5CF6] bg-[#8B5CF6]/10 text-[#F3F4F6] hover:bg-[#8B5CF6] transition-all duration-300 font-medium text-sm text-decoration-none">
+          class="px-5 py-2 rounded-full border border-[#D38B8B] bg-[#D38B8B]/10 text-[#F3F4F6] hover:bg-[#D38B8B] transition-all duration-300 font-medium text-sm text-decoration-none">
           Sign Up
         </a>
       </div>
@@ -130,14 +135,14 @@
     
     <!-- Mobile Settings Dropdown -->
     <div class="relative dropdown self-center">
-      <button class="w-10 h-10 flex items-center justify-center rounded-full border border-gray-800 hover:bg-gray-800 bg-[#0B0F19]/60 backdrop-blur text-[#F3F4F6] transition-all dropdown-toggle no-caret"
+      <button class="w-10 h-10 flex items-center justify-center rounded-full border border-gray-800 hover:bg-gray-800 bg-[#1C1817]/60 backdrop-blur text-[#F3F4F6] transition-all dropdown-toggle no-caret"
         id="settings-dropdown-mobile" data-bs-toggle="dropdown" aria-expanded="false" title="Settings">
         <i class="fa-solid fa-gear text-lg text-gray-300"></i>
       </button>
-      <ul class="dropdown-menu bg-[#111827] border border-gray-800 rounded-xl p-2 min-w-[160px] shadow-2xl" aria-labelledby="settings-dropdown-mobile">
+      <ul class="dropdown-menu bg-[#231E1D] border border-gray-800 rounded-xl p-2 min-w-[160px] shadow-2xl" aria-labelledby="settings-dropdown-mobile">
         <li>
           <button id="theme-toggle-mobile" class="dropdown-item flex items-center gap-2 py-2 text-xs text-[#D1D5DB] hover:text-white rounded-lg transition-colors">
-            <i id="theme-icon-mobile" class="fa-regular fa-sun text-[#F59E0B] w-4 text-center"></i>
+            <i id="theme-icon-mobile" class="fa-regular fa-sun text-[#E6C280] w-4 text-center"></i>
             <span>Theme</span>
           </button>
         </li>
@@ -151,7 +156,7 @@
     </div>
 
     <a href="register.html"
-      class="w-48 text-center py-2.5 rounded-xl bg-[#8B5CF6] text-white hover:bg-opacity-95 transition-all self-start mobile-signup-btn text-decoration-none">
+      class="w-48 text-center py-2.5 rounded-xl bg-[#D38B8B] text-white hover:bg-opacity-95 transition-all self-start mobile-signup-btn text-decoration-none">
       Sign Up
     </a>
   </div>
@@ -160,17 +165,17 @@
   <header class="pt-32 pb-20 relative overflow-hidden flex items-center">
     <div class="bg-gradient-orb orb-primary"></div>
     <div class="container max-w-3xl mx-auto px-4 text-center space-y-6 relative z-10" data-aos="fade-up">
-      <span class="text-xs uppercase tracking-widest text-[#EC4899] font-heading block">Connected Wellness Network</span>
+      <span class="text-xs uppercase tracking-widest text-[#D4B28C] font-heading block">Connected Wellness Network</span>
       <h1 class="text-4xl sm:text-5xl md:text-6xl font-heading leading-tight mx-auto">
         Wellness Community <br><span
-          class="text-transparent bg-clip-text bg-gradient-to-r from-[#EC4899] to-[#8B5CF6] text-glow-primary">& Blogs Portal</span>
+          class="text-transparent bg-clip-text bg-gradient-to-r from-[#D4B28C] to-[#D38B8B] text-glow-primary">& Blogs Portal</span>
       </h1>
       <p class="text-[#D1D5DB] text-lg font-light leading-relaxed max-w-xl mx-auto">
         Read healthcare logs, check patient adherence streaks, book mobile immunizations, and explore clinical drug compliance tips together.
       </p>
       <div class="flex justify-center gap-3 pt-2">
         <a href="#leaderboard-section"
-          class="px-8 py-3 rounded-full bg-[#8B5CF6] text-white glow-btn-primary hover:bg-[#8B5CF6]/90 transition-all font-medium text-center w-full sm:w-auto text-decoration-none">
+          class="px-8 py-3 rounded-full bg-[#D38B8B] text-white glow-btn-primary hover:bg-[#D38B8B]/90 transition-all font-medium text-center w-full sm:w-auto text-decoration-none">
           Check Patient Compliance
         </a>
       </div>
@@ -183,7 +188,7 @@
       <!-- Left side: Leaders -->
       <div class="lg:col-span-8 space-y-6 min-w-0 w-full">
         <h2 class="text-xl sm:text-2xl font-heading flex items-center gap-2">
-          <i class="fa-solid fa-ranking-star text-[#F59E0B]"></i>
+          <i class="fa-solid fa-ranking-star text-[#E6C280]"></i>
           Patient Adherence Leaderboard
         </h2>
 
@@ -201,7 +206,7 @@
             </thead>
             <tbody class="divide-y divide-gray-900">
               <tr>
-                <td class="py-3 px-3 font-heading text-[#EC4899]">#1</td>
+                <td class="py-3 px-3 font-heading text-[#D4B28C]">#1</td>
                 <td class="py-3 px-3">
                   <div class="flex items-center gap-2">
                     <span
@@ -209,11 +214,11 @@
                     <span class="whitespace-nowrap">Downtown Wellness Group</span>
                   </div>
                 </td>
-                <td class="py-3 px-3 text-center text-[#F59E0B] hidden sm:table-cell">98.4%</td>
-                <td class="py-3 px-3 text-right text-[#EC4899]">142 Refills</td>
+                <td class="py-3 px-3 text-center text-[#E6C280] hidden sm:table-cell">98.4%</td>
+                <td class="py-3 px-3 text-right text-[#D4B28C]">142 Refills</td>
               </tr>
               <tr>
-                <td class="py-3 px-3 font-heading text-[#EC4899]">#2</td>
+                <td class="py-3 px-3 font-heading text-[#D4B28C]">#2</td>
                 <td class="py-3 px-3">
                   <div class="flex items-center gap-2">
                     <span
@@ -221,11 +226,11 @@
                     <span class="whitespace-nowrap">Northside Chronic Group</span>
                   </div>
                 </td>
-                <td class="py-3 px-3 text-center text-[#F59E0B] hidden sm:table-cell">96.8%</td>
-                <td class="py-3 px-3 text-right text-[#EC4899]">119 Refills</td>
+                <td class="py-3 px-3 text-center text-[#E6C280] hidden sm:table-cell">96.8%</td>
+                <td class="py-3 px-3 text-right text-[#D4B28C]">119 Refills</td>
               </tr>
               <tr>
-                <td class="py-3 px-3 font-heading text-[#EC4899]">#3</td>
+                <td class="py-3 px-3 font-heading text-[#D4B28C]">#3</td>
                 <td class="py-3 px-3">
                   <div class="flex items-center gap-2">
                     <span
@@ -233,8 +238,8 @@
                     <span class="whitespace-nowrap">Municipal Seniors Center</span>
                   </div>
                 </td>
-                <td class="py-3 px-3 text-center text-[#F59E0B] hidden sm:table-cell">95.2%</td>
-                <td class="py-3 px-3 text-right text-[#EC4899]">108 Refills</td>
+                <td class="py-3 px-3 text-center text-[#E6C280] hidden sm:table-cell">95.2%</td>
+                <td class="py-3 px-3 text-right text-[#D4B28C]">108 Refills</td>
               </tr>
             </tbody>
           </table>
@@ -244,18 +249,18 @@
       <!-- Right side: Sidebar events -->
       <div class="lg:col-span-4 space-y-6 min-w-0 w-full">
         <h2 class="text-xl sm:text-2xl font-heading flex items-center gap-2">
-          <i class="fa-solid fa-calendar text-[#8B5CF6]"></i>
+          <i class="fa-solid fa-calendar text-[#D38B8B]"></i>
           Upcoming Health Webinars
         </h2>
 
         <div class="space-y-4">
           <div class="glass-panel p-4 rounded-xl space-y-2">
-            <span class="text-[10px] bg-[#8B5CF6]/20 text-[#8B5CF6] px-2 py-0.5 rounded uppercase">Cardio</span>
+            <span class="text-[10px] bg-[#D38B8B]/20 text-[#D38B8B] px-2 py-0.5 rounded uppercase">Cardio</span>
             <h4 class="text-sm font-heading">Managing Blood Pressure at Home</h4>
             <p class="text-xs text-[#9CA3AF]"><i class="fa-solid fa-clock mr-1"></i>June 28 • 18:00</p>
           </div>
           <div class="glass-panel p-4 rounded-xl space-y-2">
-            <span class="text-[10px] bg-[#EC4899]/20 text-[#EC4899] px-2 py-0.5 rounded uppercase">Diabetes</span>
+            <span class="text-[10px] bg-[#D4B28C]/20 text-[#D4B28C] px-2 py-0.5 rounded uppercase">Diabetes</span>
             <h4 class="text-sm font-heading">Insulin Dosing & Diet Tips</h4>
             <p class="text-xs text-[#9CA3AF]"><i class="fa-solid fa-clock mr-1"></i>July 04 • 14:00</p>
           </div>
@@ -270,17 +275,17 @@
         <p class="text-[#9CA3AF] text-sm mt-1">Snapshots from our clinical laboratories and temperature-controlled hubs.</p>
       </div>
 
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="h-64 rounded-2xl overflow-hidden border border-gray-800">
-          <img src="https://images.pexels.com/photos/5905709/pexels-photo-5905709.jpeg?auto=compress&cs=tinysrgb&w=300"
+          <img src="https://www.merative.com/hubfs/Imported_Blog_Media/media_1e3307b0caf45fa387621b7d99a22c30176f9a1e1-1.jpeg"
             alt="Licensed pharmacist review" class="w-full h-full object-cover hover:scale-105 transition-all">
         </div>
         <div class="h-64 rounded-2xl overflow-hidden border border-gray-800">
-          <img src="https://images.pexels.com/photos/3850682/pexels-photo-3850682.jpeg?auto=compress&cs=tinysrgb&w=300"
+          <img src="https://thumbs.dreamstime.com/b/bottle-vitamin-d-now-some-bottles-dietary-supp-tambov-russian-federation-august-vitamins-supplement-behind-studio-98999622.jpg"
             alt="Supplements capsules bottles" class="w-full h-full object-cover hover:scale-105 transition-all">
         </div>
         <div class="h-64 rounded-2xl overflow-hidden border border-gray-800">
-          <img src="https://images.pexels.com/photos/6153738/pexels-photo-6153738.jpeg?auto=compress&cs=tinysrgb&w=300"
+          <img src="https://www.cargo.health/wp-content/uploads/2023/09/blog-1-cover.jpg"
             alt="Insulated medical dispatch courier" class="w-full h-full object-cover hover:scale-105 transition-all">
         </div>
       </div>
@@ -289,19 +294,19 @@
     <!-- Section 1: Shared Municipal Fleet Hubs -> Corporate Wellness Programs -->
     <section class="py-12 border-t border-gray-900 grid lg:grid-cols-12 gap-12 items-center" data-aos="fade-up">
       <div class="lg:col-span-7 space-y-6 text-center">
-        <span class="text-xs uppercase tracking-widest text-[#8B5CF6] font-heading block">Corporate Services</span>
+        <span class="text-xs uppercase tracking-widest text-[#D38B8B] font-heading block">Corporate Services</span>
         <h2 class="text-3xl font-heading">Employee Wellness & Medicine Programs</h2>
         <p class="text-[#D1D5DB] text-sm leading-relaxed max-w-2xl mx-auto">
           Deploy corporate healthcare schemes for your employee workforce. Automate copay verification files, schedule recurrent medicine deliveries to corporate campuses, and view billing charts directly on your portal.
         </p>
         <ul class="space-y-2 text-xs text-[#9CA3AF] inline-block text-left">
-          <li><i class="fa-solid fa-circle-check text-[#8B5CF6] mr-2"></i>Flexible billing structures to allocate insurance deductibles.</li>
-          <li><i class="fa-solid fa-circle-check text-[#8B5CF6] mr-2"></i>Seamless batch prescription coordination and delivery schedules.</li>
-          <li><i class="fa-solid fa-circle-check text-[#8B5CF6] mr-2"></i>HIPAA compliant database integration for corporate clinics.</li>
+          <li><i class="fa-solid fa-circle-check text-[#D38B8B] mr-2"></i>Flexible billing structures to allocate insurance deductibles.</li>
+          <li><i class="fa-solid fa-circle-check text-[#D38B8B] mr-2"></i>Seamless batch prescription coordination and delivery schedules.</li>
+          <li><i class="fa-solid fa-circle-check text-[#D38B8B] mr-2"></i>HIPAA compliant database integration for corporate clinics.</li>
         </ul>
         <div class="flex justify-center w-full">
           <a href="register.html"
-            class="px-6 py-2.5 rounded-full bg-[#8B5CF6] text-white text-xs font-medium inline-block text-decoration-none">Register Corporate Account</a>
+            class="px-6 py-2.5 rounded-full bg-[#D38B8B] text-white text-xs font-medium inline-block text-decoration-none">Register Corporate Account</a>
         </div>
       </div>
       <div class="lg:col-span-5">
@@ -315,14 +320,14 @@
     <!-- Section 2: Municipal Grid Resiliency Projects -> Community Vaccine Clinics -->
     <section class="py-12 border-t border-gray-900 grid lg:grid-cols-12 gap-12 items-center" data-aos="fade-up">
       <div class="lg:col-span-5 order-last lg:order-first">
-        <div class="h-64 rounded-3xl overflow-hidden border border-gray-800 shadow-xl">
-          <img src="https://images.pexels.com/photos/3786228/pexels-photo-3786228.jpeg?auto=compress&cs=tinysrgb&w=400"
+        <div class="h-64 md:h-[480px] lg:h-64 rounded-3xl overflow-hidden border border-gray-800 shadow-xl">
+          <img src="https://www.theglobeandmail.com/resizer/v2/D7A6G5JFYNDENFI4XDBL2WS6XU.JPG?auth=42dfb22ede8971a7c89adc0d079bc899b6394e2d3da1678c4ef7073b3d36eae0&width=600&height=600&quality=80&smart=true"
             alt="Mobile vaccine clinic setup" class="w-full h-full object-cover">
         </div>
       </div>
       <div class="lg:col-span-7 space-y-6">
         <div class="text-center">
-          <span class="text-xs uppercase tracking-widest text-[#EC4899] font-heading block">Public Health Outreach</span>
+          <span class="text-xs uppercase tracking-widest text-[#D4B28C] font-heading block">Public Health Outreach</span>
           <h2 class="text-3xl font-heading mt-2">Community Immunization & Resiliency Clinics</h2>
         </div>
         <p class="text-[#D1D5DB] text-base leading-relaxed">
@@ -340,7 +345,7 @@
         </div>
         <div class="flex justify-center w-full">
           <a href="contact.html"
-            class="px-6 py-2.5 rounded-full bg-[#EC4899] text-[#0B0F19] text-xs font-semibold inline-block hover:bg-[#EC4899]/90 hover:scale-105 transition-all shadow-md shadow-[#EC4899]/20 text-decoration-none">Request Mobile Clinic Drive</a>
+            class="px-6 py-2.5 rounded-full bg-[#D4B28C] text-[#1C1817] text-xs font-semibold inline-block hover:bg-[#D4B28C]/90 hover:scale-105 transition-all shadow-md shadow-[#D4B28C]/20 text-decoration-none">Request Mobile Clinic Drive</a>
         </div>
       </div>
     </section>
@@ -357,7 +362,7 @@
       <!-- Brand column -->
       <div class="md:col-span-4 space-y-4">
         <a class="brand-logo flex items-center gap-2" href="index.html">
-          <i class="fa-solid fa-prescription-bottle-medical text-[#EC4899]"></i>
+          <i class="fa-solid fa-prescription-bottle-medical text-[#D4B28C]"></i>
           <span>HEALTH <span class="brand-green">STORE</span></span>
         </a>
         <p class="text-xs leading-relaxed text-[#9CA3AF] max-w-sm">
@@ -406,7 +411,7 @@
         <h5 class="text-white text-xs font-semibold uppercase tracking-wider">Pharmacy Information</h5>
         <ul class="space-y-3 text-xs text-[#9CA3AF] p-0 list-none">
           <li class="flex items-start gap-3">
-            <div class="w-7 h-7 rounded-lg bg-[#8B5CF6]/10 border border-[#8B5CF6]/20 flex items-center justify-center text-[#8B5CF6] shrink-0 mt-0.5">
+            <div class="w-7 h-7 rounded-lg bg-[#D38B8B]/10 border border-[#D38B8B]/20 flex items-center justify-center text-[#D38B8B] shrink-0 mt-0.5">
               <i class="fa-solid fa-location-dot text-xs text-center"></i>
             </div>
             <span class="leading-relaxed text-[#D1D5DB]">
@@ -415,7 +420,7 @@
             </span>
           </li>
           <li class="flex items-center gap-3">
-            <div class="w-7 h-7 rounded-lg bg-[#EC4899]/10 border border-[#EC4899]/20 flex items-center justify-center text-[#EC4899] shrink-0">
+            <div class="w-7 h-7 rounded-lg bg-[#D4B28C]/10 border border-[#D4B28C]/20 flex items-center justify-center text-[#D4B28C] shrink-0">
               <i class="fa-solid fa-phone text-xs text-center"></i>
             </div>
             <a href="tel:3035550140" class="text-[#D1D5DB] hover:text-white transition-colors text-decoration-none">
@@ -423,7 +428,7 @@
             </a>
           </li>
           <li class="flex items-center gap-3">
-            <div class="w-7 h-7 rounded-lg bg-[#F59E0B]/10 border border-[#F59E0B]/20 flex items-center justify-center text-[#F59E0B] shrink-0">
+            <div class="w-7 h-7 rounded-lg bg-[#E6C280]/10 border border-[#E6C280]/20 flex items-center justify-center text-[#E6C280] shrink-0">
               <i class="fa-solid fa-envelope text-xs text-center"></i>
             </div>
             <a href="mailto:care@healthstore.com" class="text-[#D1D5DB] hover:text-white transition-colors text-decoration-none">

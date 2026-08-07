@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function toggleTheme() {
     const activeTheme = document.documentElement.getAttribute('data-theme');
     const newTheme = activeTheme === 'dark' ? 'light' : 'dark';
-    
+
     document.documentElement.setAttribute('data-theme', newTheme);
     localStorage.setItem('theme', newTheme);
     updateThemeIcon(newTheme);
@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (theme === 'light') {
         icon.className = 'fa-regular fa-moon text-lg text-gray-700 dark:text-gray-300';
       } else {
-        icon.className = 'fa-regular fa-sun text-[#F59E0B] text-lg';
+        icon.className = 'fa-regular fa-sun text-[#E6C280] text-lg';
       }
     });
   }
@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Sticky Navbar Styling & Back to Top visibility
     const navbar = document.querySelector('nav');
     const backToTopBtn = document.getElementById('back-to-top');
-    
+
     if (window.scrollY > 50) {
       navbar?.classList.add('shadow-xl', 'bg-opacity-90', 'border-b', 'border-gray-800');
     } else {
@@ -145,21 +145,21 @@ document.addEventListener('DOMContentLoaded', () => {
       const hrefPage = href.split('/').pop();
       if (hrefPage === currentPage) {
         link.classList.remove('text-[#D1D5DB]', 'text-[#F3F4F6]');
-        link.classList.add('text-[#EC4899]', 'font-medium');
+        link.classList.add('text-[#D4B28C]', 'font-medium');
       } else {
-        link.classList.remove('text-[#EC4899]');
+        link.classList.remove('text-[#D4B28C]');
       }
     }
   });
 
   // Highlight Services parent button if any of its subpages is active
   document.querySelectorAll('.group').forEach(group => {
-    const activeChild = group.querySelector('a.text-\\[\\#EC4899\\]');
+    const activeChild = group.querySelector('a.text-\\[\\#D4B28C\\]');
     if (activeChild) {
       const btn = group.querySelector('button');
       if (btn) {
         btn.classList.remove('text-[#D1D5DB]');
-        btn.classList.add('text-[#EC4899]', 'font-medium');
+        btn.classList.add('text-[#D4B28C]', 'font-medium');
       }
     }
   });
