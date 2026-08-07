@@ -80,8 +80,8 @@ function initOverviewChart() {
       datasets: [{
         label: 'Orders Delivered',
         data: [12, 18, 14, 25, 29, 36],
-        borderColor: '#D38B8B',
-        backgroundColor: 'rgba(211, 139, 139, 0.1)',
+        borderColor: '#10B981',
+        backgroundColor: 'rgba(16, 185, 129, 0.1)',
         borderWidth: 2,
         tension: 0.4,
         fill: true
@@ -118,8 +118,8 @@ function initProgressChart() {
       datasets: [{
         label: 'Prescriptions Filled',
         data: [15, 22, 19, 28, 35, 42],
-        borderColor: '#D4B28C',
-        backgroundColor: 'rgba(212, 178, 140, 0.1)',
+        borderColor: '#06B6D4',
+        backgroundColor: 'rgba(6, 182, 212, 0.1)',
         borderWidth: 2,
         tension: 0.3,
         fill: true
@@ -185,7 +185,7 @@ function submitClimbLog(event) {
     <tr>
       <td class="py-3 px-4 text-gray-500">${today}</td>
       <td class="py-3 px-4 font-medium">${nameInput.value}</td>
-      <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-[#D38B8B]/20 text-[#D38B8B]">${gradeSelect.value}</span></td>
+      <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-[#10B981]/20 text-[#10B981]">${gradeSelect.value}</span></td>
       <td class="py-3 px-4 text-center">${attemptsInput.value}</td>
       <td class="py-3 px-4 text-right text-violet-400">$${price}</td>
     </tr>
@@ -221,7 +221,7 @@ function unlockFiftyBadge() {
     label.innerText = 'Unlocked';
     confetti({
       particleCount: 150,
-      colors: ['#E6C280', '#D38B8B']
+      colors: ['#34D399', '#10B981']
     });
     alert('Congratulations! You unlocked the "Adherence Hero" badge milestone!');
   } else {

@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (theme === 'light') {
         icon.className = 'fa-regular fa-moon text-lg text-gray-700 dark:text-gray-300';
       } else {
-        icon.className = 'fa-regular fa-sun text-[#E6C280] text-lg';
+        icon.className = 'fa-regular fa-sun text-[#34D399] text-lg';
       }
     });
   }
@@ -145,21 +145,21 @@ document.addEventListener('DOMContentLoaded', () => {
       const hrefPage = href.split('/').pop();
       if (hrefPage === currentPage) {
         link.classList.remove('text-[#D1D5DB]', 'text-[#F3F4F6]');
-        link.classList.add('text-[#D4B28C]', 'font-medium');
+        link.classList.add('text-[#06B6D4]', 'font-medium');
       } else {
-        link.classList.remove('text-[#D4B28C]');
+        link.classList.remove('text-[#06B6D4]');
       }
     }
   });
 
   // Highlight Services parent button if any of its subpages is active
   document.querySelectorAll('.group').forEach(group => {
-    const activeChild = group.querySelector('a.text-\\[\\#D4B28C\\]');
+    const activeChild = group.querySelector('a.text-\\[\\#06B6D4\\]');
     if (activeChild) {
       const btn = group.querySelector('button');
       if (btn) {
         btn.classList.remove('text-[#D1D5DB]');
-        btn.classList.add('text-[#D4B28C]', 'font-medium');
+        btn.classList.add('text-[#06B6D4]', 'font-medium');
       }
     }
   });
