@@ -1234,32 +1234,53 @@ footer .grid>div .flex.w-7.h-7 i {
 
 .auth-remember-forgot label span {
   font-size: 0.75rem !important;
-  /* Slightly smaller size to fit 360px */
-  text-transform: uppercase !important;
+  color: var(--text-muted) !important;
+  text-transform: none !important; /* Changed from uppercase to sentence case to match Forgot password link style */
   letter-spacing: 0.02em !important;
   display: inline !important;
+  line-height: 1.25rem !important;
 }
 
 .auth-remember-forgot a {
   font-size: 0.75rem !important;
-  /* Align font size with checkbox label */
+  color: var(--text-muted) !important; /* Matches Remember me text color and other muted labels */
   white-space: nowrap !important;
   display: inline-flex !important;
   align-items: center !important;
+  line-height: 1.25rem !important;
 }
 
-/* On very small mobile screens (max-width: 360px) make them even smaller to guarantee one row */
-@media (max-width: 360px) {
+.auth-remember-forgot a:hover {
+  color: var(--text-primary) !important;
+  text-decoration: underline !important;
+}
 
+/* On mobile screens (max-width: 480px) adjust layout, paddings, and font sizes to ensure single-line text and clean alignment */
+@media (max-width: 480px) {
+  /* Reduce padding on auth containers to maximize width on 368px screens */
+  main.max-w-md {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  .auth-card {
+    padding: 1.5rem 1.25rem !important;
+  }
+
+  /* Make the remember me and forgot password text slightly smaller so they align beautifully */
   .auth-card .auth-remember-forgot label span,
   .auth-card div.auth-remember-forgot a:not(.font-heading) {
-    font-size: 0.62rem !important;
-    /* ~10px */
+    font-size: 0.72rem !important;
   }
 
   .auth-card .auth-remember-forgot input[type="checkbox"] {
-    width: 0.7rem !important;
-    height: 0.7rem !important;
+    width: 0.75rem !important;
+    height: 0.75rem !important;
+  }
+
+  /* Force registration/login footer links to be on a single line */
+  .auth-card div.text-xs {
+    white-space: nowrap !important;
+    font-size: 0.72rem !important;
   }
 }
 
@@ -1984,6 +2005,8 @@ footer .social-icon-btn:hover i,
   border-bottom-left-radius: 1.5rem !important;
   border-bottom-right-radius: 1.5rem !important;
   transition: all 0.3s ease-in-out !important;
+  max-height: calc(100vh - 85px) !important;
+  overflow-y: auto !important;
 }
 
 [data-theme="light"] #mobile-menu {
@@ -1998,13 +2021,15 @@ footer .social-icon-btn:hover i,
 }
 
 /* Base links inside hamburger menu drawer */
-#mobile-menu a {
+#mobile-menu a:not(.mobile-signup-btn) {
   display: flex !important;
   align-items: center !important;
   width: 100% !important;
   padding: 0.75rem 1.25rem !important;
   border-radius: 0.75rem !important;
   color: var(--text-secondary) !important;
+  background: transparent !important;
+  border: none !important;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
   text-decoration: none !important;
   font-weight: 500 !important;
@@ -2012,26 +2037,26 @@ footer .social-icon-btn:hover i,
 }
 
 /* Link hover animation */
-#mobile-menu a:hover {
+#mobile-menu a:not(.mobile-signup-btn):hover {
   color: var(--secondary) !important;
   background-color: rgba(16, 185, 129, 0.1) !important;
   transform: translateX(8px) !important;
 }
 
-[dir="rtl"] #mobile-menu a:hover {
+[dir="rtl"] #mobile-menu a:not(.mobile-signup-btn):hover {
   transform: translateX(-8px) !important;
 }
 
-[data-theme="light"] #mobile-menu a:hover {
+[data-theme="light"] #mobile-menu a:not(.mobile-signup-btn):hover {
   background-color: rgba(124, 58, 237, 0.08) !important;
 }
 
 /* Dark mode default link text color */
-[data-theme="dark"] #mobile-menu a {
+[data-theme="dark"] #mobile-menu a:not(.mobile-signup-btn) {
   color: #D1D5DB !important;
 }
 
-[data-theme="dark"] #mobile-menu a:hover {
+[data-theme="dark"] #mobile-menu a:not(.mobile-signup-btn):hover {
   color: #FFFFFF !important;
   background-color: rgba(255, 255, 255, 0.06) !important;
 }
@@ -2123,9 +2148,58 @@ footer .social-icon-btn:hover i,
   padding-right: 0.5rem !important;
 }
 
-#mobile-menu .border-l a {
-  font-size: 0.95rem !important;
+#mobile-menu .border-l a,
+#mobile-menu .border-l button {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
   padding: 0.6rem 1rem !important;
+  border-radius: 0.5rem !important;
+  color: var(--text-secondary) !important;
+  background: transparent !important;
+  border: none !important;
+  font-size: 0.95rem !important;
+  font-weight: 500 !important;
+  text-align: left !important;
+  transition: all 0.25s ease !important;
+}
+
+#mobile-menu .border-l a:hover,
+#mobile-menu .border-l button:hover {
+  color: var(--secondary) !important;
+  background-color: rgba(16, 185, 129, 0.08) !important;
+  transform: translateX(6px) !important;
+}
+
+[dir="rtl"] #mobile-menu .border-l a:hover,
+[dir="rtl"] #mobile-menu .border-l button:hover {
+  transform: translateX(-6px) !important;
+}
+
+[data-theme="light"] #mobile-menu .border-l a:hover,
+[data-theme="light"] #mobile-menu .border-l button:hover {
+  background-color: rgba(124, 58, 237, 0.08) !important;
+}
+
+[data-theme="dark"] #mobile-menu .border-l a,
+[data-theme="dark"] #mobile-menu .border-l button {
+  color: #D1D5DB !important;
+}
+
+[data-theme="dark"] #mobile-menu .border-l a:hover,
+[data-theme="dark"] #mobile-menu .border-l button:hover {
+  color: #FFFFFF !important;
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+#mobile-menu .border-l a i,
+#mobile-menu .border-l button i {
+  font-size: 1rem !important;
+  margin-right: 0.6rem !important;
+  width: 1.15rem !important;
+  text-align: center !important;
+  color: var(--text-muted) !important;
+  transition: all 0.25s ease !important;
 }
 
 /* Bottom separator line */
@@ -2136,93 +2210,7 @@ footer .social-icon-btn:hover i,
   opacity: 0.5 !important;
 }
 
-/* Settings selector dropdown on Mobile */
-#mobile-menu .dropdown {
-  align-self: flex-start !important;
-  width: 100% !important;
-  display: flex !important;
-  flex-direction: column !important;
-}
 
-#mobile-menu .dropdown button {
-  width: 100% !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  padding: 0.75rem 1.25rem !important;
-  border-radius: 0.75rem !important;
-  border: 1px solid var(--card-border) !important;
-  background: transparent !important;
-  color: var(--text-secondary) !important;
-  transition: all 0.25s ease !important;
-}
-
-#mobile-menu .dropdown button:hover {
-  background-color: rgba(16, 185, 129, 0.08) !important;
-  color: var(--secondary) !important;
-}
-
-#mobile-menu .dropdown button::before {
-  content: 'Settings';
-  font-weight: 500 !important;
-  font-size: 0.95rem !important;
-}
-
-[data-theme="dark"] #mobile-menu .dropdown button {
-  color: #D1D5DB !important;
-}
-
-#mobile-menu .dropdown button i {
-  color: var(--text-secondary) !important;
-  transition: transform 0.3s ease !important;
-}
-
-#mobile-menu .dropdown.show button i {
-  transform: rotate(90deg) !important;
-}
-
-#mobile-menu .dropdown-menu {
-  width: 100% !important;
-  position: relative !important;
-  float: none !important;
-  margin-top: 0.5rem !important;
-  background-color: rgba(14, 27, 23, 0.4) !important;
-  border: 1px solid var(--card-border) !important;
-  border-radius: 0.75rem !important;
-  box-shadow: none !important;
-  padding: 0.4rem !important;
-}
-
-[data-theme="light"] #mobile-menu .dropdown-menu {
-  background-color: rgba(0, 0, 0, 0.03) !important;
-}
-
-#mobile-menu .dropdown-item {
-  display: flex !important;
-  align-items: center !important;
-  width: 100% !important;
-  padding: 0.65rem 1rem !important;
-  border-radius: 0.5rem !important;
-  font-size: 0.9rem !important;
-  color: var(--text-secondary) !important;
-  background: transparent !important;
-  border: none !important;
-  transition: all 0.25s ease !important;
-}
-
-#mobile-menu .dropdown-item:hover {
-  color: var(--secondary) !important;
-  background-color: rgba(16, 185, 129, 0.08) !important;
-}
-
-#mobile-menu .dropdown-item i {
-  margin-right: 0.75rem !important;
-}
-
-[dir="rtl"] #mobile-menu .dropdown-item i {
-  margin-right: 0 !important;
-  margin-left: 0.75rem !important;
-}
 
 /* Sign Up button full width inside hamburger */
 #mobile-menu a.mobile-signup-btn {
@@ -2701,4 +2689,19 @@ a.border-\[\#10B981\]:hover {
   #testimonialCarousel .carousel-control-next {
     right: calc(50% - 50px) !important;
   }
+}
+
+/* Desktop Services Dropdown menu links style and active highlight */
+.group div.absolute a {
+  color: #D1D5DB !important;
+}
+.group div.absolute a:hover {
+  color: var(--secondary) !important;
+  background-color: rgba(255, 255, 255, 0.06) !important;
+}
+.group div.absolute a.text-\[\#06B6D4\],
+[data-theme="light"] .group div.absolute a.text-\[\#06B6D4\] {
+  color: var(--secondary) !important;
+  background-color: rgba(6, 182, 212, 0.15) !important;
+  font-weight: 600 !important;
 }

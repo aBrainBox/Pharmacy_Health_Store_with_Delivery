@@ -133,26 +133,17 @@
     <a class="text-lg text-[#D1D5DB]" href="dashboard.html">Dashboard</a>
     <div class="h-[1px] bg-gray-800 my-2"></div>
     
-    <!-- Mobile Settings Dropdown -->
-    <div class="relative dropdown self-center">
-      <button class="w-10 h-10 flex items-center justify-center rounded-full border border-gray-800 hover:bg-gray-800 bg-[#060F0C]/60 backdrop-blur text-[#F3F4F6] transition-all dropdown-toggle no-caret"
-        id="settings-dropdown-mobile" data-bs-toggle="dropdown" aria-expanded="false" title="Settings">
-        <i class="fa-solid fa-gear text-lg text-gray-300"></i>
+    <!-- Mobile Settings -->
+    <div class="flex flex-col gap-2 pl-2 border-l border-gray-800">
+      <span class="text-xs uppercase tracking-wider text-gray-500 font-heading">Settings</span>
+      <button id="theme-toggle-mobile" class="flex items-center gap-2 py-2 text-lg text-[#D1D5DB] hover:text-white bg-transparent border-none text-left w-full transition-colors">
+        <i id="theme-icon-mobile" class="fa-regular fa-sun text-[#34D399] w-4 text-center"></i>
+        <span>Theme</span>
       </button>
-      <ul class="dropdown-menu bg-[#0E1B17] border border-gray-800 rounded-xl p-2 min-w-[160px] shadow-2xl" aria-labelledby="settings-dropdown-mobile">
-        <li>
-          <button id="theme-toggle-mobile" class="dropdown-item flex items-center gap-2 py-2 text-xs text-[#D1D5DB] hover:text-white rounded-lg transition-colors">
-            <i id="theme-icon-mobile" class="fa-regular fa-sun text-[#34D399] w-4 text-center"></i>
-            <span>Theme</span>
-          </button>
-        </li>
-        <li>
-          <button id="rtl-toggle-mobile" class="dropdown-item flex items-center gap-2 py-2 text-xs text-[#D1D5DB] hover:text-white rounded-lg transition-colors">
-            <i class="fa-solid fa-right-left text-gray-300 w-4 text-center"></i>
-            <span>Layout Direction</span>
-          </button>
-        </li>
-      </ul>
+      <button id="rtl-toggle-mobile" class="flex items-center gap-2 py-2 text-lg text-[#D1D5DB] hover:text-white bg-transparent border-none text-left w-full transition-colors">
+        <i class="fa-solid fa-right-left text-gray-300 w-4 text-center"></i>
+        <span>Layout Direction</span>
+      </button>
     </div>
 
     <a href="register.html"
