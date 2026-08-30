@@ -149,27 +149,15 @@
         </div>
       </div>
       <div class="flex items-center gap-3">
-        <!-- Settings Dropdown -->
-        <div class="relative dropdown hidden lg:block">
-          <button class="w-9 h-9 flex items-center justify-center rounded-full border border-gray-800 hover:bg-gray-800 transition-colors dropdown-toggle no-caret"
-            id="settings-dropdown" data-bs-toggle="dropdown" aria-expanded="false" title="Settings">
-            <i class="fa-solid fa-gear text-lg text-gray-300 transition-transform duration-500 hover:rotate-90"></i>
-          </button>
-          <ul class="dropdown-menu dropdown-menu-end bg-[#0E1B17] border border-gray-800 rounded-xl p-2 min-w-[160px] shadow-2xl" aria-labelledby="settings-dropdown">
-            <li>
-              <button id="theme-toggle" class="dropdown-item flex items-center gap-2 py-2 text-xs text-[#D1D5DB] hover:text-white rounded-lg transition-colors">
-                <i id="theme-icon" class="fa-regular fa-sun text-[#34D399] w-4 text-center"></i>
-                <span>Theme</span>
-              </button>
-            </li>
-            <li>
-              <button id="rtl-toggle" class="dropdown-item flex items-center gap-2 py-2 text-xs text-[#D1D5DB] hover:text-white rounded-lg transition-colors">
-                <i id="rtl-icon" class="fa-solid fa-right-left text-gray-300 w-4 text-center"></i>
-                <span>Layout Direction</span>
-              </button>
-            </li>
-          </ul>
-        </div>
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" class="hidden lg:flex w-[38px] h-[38px] items-center justify-center rounded-full border border-gray-800 hover:bg-gray-800 text-gray-300 hover:text-white transition-colors bg-transparent" title="Toggle Theme">
+          <i id="theme-icon" class="fa-regular fa-sun text-[#34D399] text-base"></i>
+        </button>
+
+        <!-- RTL/LTR Toggle Button -->
+        <button id="rtl-toggle" class="hidden lg:flex w-[38px] h-[38px] items-center justify-center rounded-full border border-gray-800 hover:bg-gray-800 text-gray-300 hover:text-white transition-colors bg-transparent" title="Toggle Layout Direction">
+          <i id="rtl-icon" class="fa-solid fa-right-left text-sm"></i>
+        </button>
         <div class="flex items-center gap-2 lg:pl-3 lg:border-l lg:border-gray-800">
           <div class="w-9 h-9 rounded-full overflow-hidden border-2 border-[#10B981]/40 shrink-0">
             <img src="https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=150" alt="Sarah Jenkins"
@@ -242,11 +230,11 @@
     <main class="flex-1 p-3 md:p-8 lg:p-10 overflow-y-auto lg:mb-0 w-full max-w-full overflow-x-hidden">
 
       <!-- 1. OVERVIEW PANEL -->
-      <div id="panel-overview" class="dashboard-panel space-y-8">
+      <div id="panel-overview" class="dashboard-panel space-y-6">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
           <div>
-            <h3 class="text-lg font-heading">Patient Portal Overview</h3>
-            <p class="text-xs text-[#9CA3AF]">Manage medical prescriptions, track home deliveries, and coordinate wellness needs</p>
+            <h2 class="text-xl font-heading">Patient Portal Overview</h2>
+            <p class="text-xs text-[#9CA3AF] mt-1.5">Manage medical prescriptions, track home deliveries, and coordinate wellness needs</p>
           </div>
           <button onclick="triggerQuickLog()"
             class="px-4 py-2 rounded-xl bg-[#10B981] hover:bg-[#10B981]/90 text-white font-medium text-xs flex items-center gap-1.5 shadow-lg shadow-[#10B981]/20 shrink-0">
@@ -322,7 +310,7 @@
       <div id="panel-progress" class="dashboard-panel space-y-6 hidden">
         <div>
           <h2 class="text-xl font-heading">Real-Time Delivery Tracking</h2>
-          <p class="text-xs text-[#9CA3AF]">Track the live progress of your active medicine shipments.</p>
+          <p class="text-xs text-[#9CA3AF] mt-1.5">Track the live progress of your active medicine shipments.</p>
         </div>
 
         <!-- Analytics Cards -->
@@ -439,13 +427,15 @@
 
       <!-- 3. ORDER HISTORY PANEL -->
       <div id="panel-log" class="dashboard-panel space-y-6 hidden">
-        <div class="flex justify-between items-center">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
           <div>
             <h2 class="text-xl font-heading">Medicine Order History</h2>
-            <p class="text-xs text-[#9CA3AF]">Review details and billing statuses of your past pharmacy orders.</p>
+            <p class="text-xs text-[#9CA3AF] mt-1.5">Review details and billing statuses of your past pharmacy orders.</p>
           </div>
-          <button onclick="openLogModal()" class="px-4 py-2 rounded-xl bg-[#10B981] text-white text-xs font-medium"><i
-              class="fa-solid fa-plus mr-1"></i> Order OTC/Refill</button>
+          <button onclick="triggerQuickLog()"
+            class="px-4 py-2 rounded-xl bg-[#10B981] hover:bg-[#10B981]/90 text-white font-medium text-xs flex items-center gap-1.5 shadow-lg shadow-[#10B981]/20 shrink-0">
+            <i class="fa-solid fa-plus"></i> Order OTC/Refill
+          </button>
         </div>
 
         <!-- Logs Filter bar -->
@@ -536,7 +526,7 @@
       <div id="panel-achievements" class="dashboard-panel space-y-6 hidden">
         <div>
           <h2 class="text-xl font-heading">Medicine Refill Reminders</h2>
-          <p class="text-xs text-[#9CA3AF]">Set up automatic text or dashboard alerts to keep up with your adherence schedule.</p>
+          <p class="text-xs text-[#9CA3AF] mt-1.5">Set up automatic text or dashboard alerts to keep up with your adherence schedule.</p>
         </div>
 
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4">
@@ -610,7 +600,7 @@
       <div id="panel-routes" class="dashboard-panel space-y-6 hidden">
         <div>
           <h2 class="text-xl font-heading">Prescription Upload Center</h2>
-          <p class="text-xs text-[#9CA3AF]">Submit doctor's prescription slips securely for review and delivery dispatch.</p>
+          <p class="text-xs text-[#9CA3AF] mt-1.5">Submit doctor's prescription slips securely for review and delivery dispatch.</p>
         </div>
 
         <!-- Filters (Uploader Info) -->
@@ -655,7 +645,7 @@
       <div id="panel-bookings" class="dashboard-panel space-y-6 hidden">
         <div>
           <h2 class="text-xl font-heading">Consult a Licensed Pharmacist</h2>
-          <p class="text-xs text-[#9CA3AF]">Schedule secure virtual telehealth consultation meetings or manage care slots.</p>
+          <p class="text-xs text-[#9CA3AF] mt-1.5">Schedule secure virtual telehealth consultation meetings or manage care slots.</p>
         </div>
 
         <div class="glass-panel p-6 rounded-2xl space-y-4">
@@ -732,7 +722,7 @@
       <div id="panel-events" class="dashboard-panel space-y-6 hidden">
         <div>
           <h2 class="text-xl font-heading">Medical Profile & Insurance</h2>
-          <p class="text-xs text-[#9CA3AF]">Manage patient profiles and linked co-pay insurance accounts.</p>
+          <p class="text-xs text-[#9CA3AF] mt-1.5">Manage patient profiles and linked co-pay insurance accounts.</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 w-full min-w-0">
@@ -795,7 +785,7 @@
       <div id="panel-membership" class="dashboard-panel space-y-6 hidden">
         <div>
           <h2 class="text-xl font-heading">Invoices & Insurance Copayments</h2>
-          <p class="text-xs text-[#9CA3AF]">Track patient billing records, insurance covers, and card options.</p>
+          <p class="text-xs text-[#9CA3AF] mt-1.5">Track patient billing records, insurance covers, and card options.</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full min-w-0">
@@ -868,7 +858,7 @@
       <div id="panel-profile" class="dashboard-panel space-y-6 hidden">
         <div>
           <h2 class="text-xl font-heading">Patient Account Settings</h2>
-          <p class="text-xs text-[#9CA3AF]">Update patient demographics, delivery address, and pharmacy notifications.</p>
+          <p class="text-xs text-[#9CA3AF] mt-1.5">Update patient demographics, delivery address, and pharmacy notifications.</p>
         </div>
 
         <div class="glass-panel p-6 rounded-2xl">

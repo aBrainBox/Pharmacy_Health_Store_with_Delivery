@@ -168,11 +168,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileMenuLinks = document.querySelectorAll('#mobile-menu a');
   const iconMapping = {
     'index.html': 'fa-solid fa-house',
-    'home2.html': 'fa-solid fa-house-chimney-medical',
+    'home-2.html': 'fa-solid fa-house-chimney-medical',
     'about.html': 'fa-solid fa-circle-info',
-    'programs.html': 'fa-solid fa-pills',
-    'coaching.html': 'fa-solid fa-prescription',
-    'community.html': 'fa-solid fa-newspaper',
+    'medicines.html': 'fa-solid fa-pills',
+    'prescriptions.html': 'fa-solid fa-prescription',
+    'health-blog.html': 'fa-solid fa-newspaper',
     'contact.html': 'fa-solid fa-envelope',
     'dashboard.html': 'fa-solid fa-chart-line'
   };

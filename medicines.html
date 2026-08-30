@@ -65,7 +65,7 @@
       <!-- Desktop Links -->
       <div class="hidden lg:flex items-center gap-8">
         <a class="text-[#D1D5DB] hover:text-[#06B6D4] transition-colors" href="index.html">Home</a>
-        <a class="text-[#D1D5DB] hover:text-[#06B6D4] transition-colors" href="home2.html">Home 2</a>
+        <a class="text-[#D1D5DB] hover:text-[#06B6D4] transition-colors" href="home-2.html">Home 2</a>
         <a class="text-[#D1D5DB] hover:text-[#06B6D4] transition-colors" href="about.html">About</a>
         
         <!-- Services Hover Dropdown -->
@@ -75,9 +75,9 @@
             <i class="fa-solid fa-chevron-down text-[10px] transition-transform group-hover:rotate-180"></i>
           </button>
           <div class="absolute left-0 mt-0 w-48 rounded-xl bg-[#0E1B17]/95 border border-gray-800 shadow-2xl p-2 hidden group-hover:block hover:block transition-all z-50 backdrop-blur-md">
-            <a class="block px-4 py-2 text-xs text-[#D1D5DB] hover:text-[#06B6D4] hover:bg-gray-800/50 rounded-lg transition-colors" href="programs.html">Medicines</a>
-            <a class="block px-4 py-2 text-xs text-[#D1D5DB] hover:text-[#06B6D4] hover:bg-gray-800/50 rounded-lg transition-colors" href="coaching.html">Prescriptions</a>
-            <a class="block px-4 py-2 text-xs text-[#D1D5DB] hover:text-[#06B6D4] hover:bg-gray-800/50 rounded-lg transition-colors" href="community.html">Health Blog</a>
+            <a class="block px-4 py-2 text-xs text-[#D1D5DB] hover:text-[#06B6D4] hover:bg-gray-800/50 rounded-lg transition-colors" href="medicines.html">Medicines</a>
+            <a class="block px-4 py-2 text-xs text-[#D1D5DB] hover:text-[#06B6D4] hover:bg-gray-800/50 rounded-lg transition-colors" href="prescriptions.html">Prescriptions</a>
+            <a class="block px-4 py-2 text-xs text-[#D1D5DB] hover:text-[#06B6D4] hover:bg-gray-800/50 rounded-lg transition-colors" href="health-blog.html">Health Blog</a>
           </div>
         </div>
 
@@ -85,29 +85,16 @@
         <a class="text-[#D1D5DB] hover:text-[#06B6D4] transition-colors" href="dashboard.html">Dashboard</a>
       </div>
 
-      <!-- Action Buttons -->
-      <div class="hidden lg:flex items-center gap-4">
-        <!-- Settings Dropdown -->
-        <div class="relative dropdown">
-          <button class="w-9 h-9 flex items-center justify-center rounded-full border border-gray-800 hover:bg-gray-800 transition-colors dropdown-toggle no-caret"
-            id="settings-dropdown" data-bs-toggle="dropdown" aria-expanded="false" title="Settings">
-            <i class="fa-solid fa-gear text-lg text-gray-300 transition-transform duration-500 hover:rotate-90"></i>
-          </button>
-          <ul class="dropdown-menu dropdown-menu-end bg-[#0E1B17] border border-gray-800 rounded-xl p-2 min-w-[160px] shadow-2xl" aria-labelledby="settings-dropdown">
-            <li>
-              <button id="theme-toggle" class="dropdown-item flex items-center gap-2 py-2 text-xs text-[#D1D5DB] hover:text-white rounded-lg transition-colors">
-                <i id="theme-icon" class="fa-regular fa-sun text-[#34D399] w-4 text-center"></i>
-                <span>Theme</span>
-              </button>
-            </li>
-            <li>
-              <button id="rtl-toggle" class="dropdown-item flex items-center gap-2 py-2 text-xs text-[#D1D5DB] hover:text-white rounded-lg transition-colors">
-                <i id="rtl-icon" class="fa-solid fa-right-left text-gray-300 w-4 text-center"></i>
-                <span>Layout Direction</span>
-              </button>
-            </li>
-          </ul>
-        </div>
+      <div class="hidden lg:flex items-center gap-3">
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" class="w-[38px] h-[38px] flex items-center justify-center rounded-full border border-gray-800 hover:bg-gray-800 text-gray-300 hover:text-white transition-colors bg-transparent" title="Toggle Theme">
+          <i id="theme-icon" class="fa-regular fa-sun text-[#34D399] text-base"></i>
+        </button>
+
+        <!-- RTL/LTR Toggle Button -->
+        <button id="rtl-toggle" class="w-[38px] h-[38px] flex items-center justify-center rounded-full border border-gray-800 hover:bg-gray-800 text-gray-300 hover:text-white transition-colors bg-transparent" title="Toggle Layout Direction">
+          <i id="rtl-icon" class="fa-solid fa-right-left text-sm"></i>
+        </button>
         <a href="register.html"
           class="px-5 py-2 rounded-full border border-[#10B981] bg-[#10B981]/10 text-[#F3F4F6] hover:bg-[#10B981] transition-all duration-300 font-medium text-sm text-decoration-none">
           Sign Up
@@ -125,15 +112,15 @@
   <div id="mobile-menu"
     class="hidden fixed top-[70px] left-0 w-full glass-panel py-6 px-4 z-40 lg:hidden flex flex-col gap-4">
     <a class="text-lg text-[#D1D5DB]" href="index.html">Home</a>
-    <a class="text-lg text-[#D1D5DB]" href="home2.html">Home 2</a>
+    <a class="text-lg text-[#D1D5DB]" href="home-2.html">Home 2</a>
     <a class="text-lg text-[#D1D5DB]" href="about.html">About</a>
     
     <!-- Mobile Services sub-menu -->
     <div class="flex flex-col gap-2 pl-2 border-l border-gray-800">
       <span class="text-xs uppercase tracking-wider text-gray-500 font-heading">Services</span>
-      <a class="text-lg text-[#D1D5DB]" href="programs.html">Medicines</a>
-      <a class="text-lg text-[#D1D5DB]" href="coaching.html">Prescriptions</a>
-      <a class="text-lg text-[#D1D5DB]" href="community.html">Health Blog</a>
+      <a class="text-lg text-[#D1D5DB]" href="medicines.html">Medicines</a>
+      <a class="text-lg text-[#D1D5DB]" href="prescriptions.html">Prescriptions</a>
+      <a class="text-lg text-[#D1D5DB]" href="health-blog.html">Health Blog</a>
     </div>
 
     <a class="text-lg text-[#D1D5DB]" href="contact.html">Contact</a>
@@ -180,38 +167,7 @@
   </header>
 
   <!-- Program Tab Switcher Bar -->
-  <div class="sticky top-[72px] bg-[#060F0C] py-4 border-b border-gray-900 z-30">
-    <div class="container max-w-4xl mx-auto px-4 flex justify-between gap-2 overflow-x-auto">
-      <button onclick="switchTab('logistics')" id="btn-logistics"
-        class="program-tab-btn flex-1 py-3 px-4 rounded-xl border border-gray-800 text-center font-heading text-xs uppercase tracking-wider transition-all whitespace-nowrap active">
-        Chronic Care
-      </button>
-      <button onclick="switchTab('municipal')" id="btn-municipal"
-        class="program-tab-btn flex-1 py-3 px-4 rounded-xl border border-gray-800 text-center font-heading text-xs uppercase tracking-wider transition-all whitespace-nowrap">
-        OTC Medicines
-      </button>
-      <button onclick="switchTab('smartload')" id="btn-smartload"
-        class="program-tab-btn flex-1 py-3 px-4 rounded-xl border border-gray-800 text-center font-heading text-xs uppercase tracking-wider transition-all whitespace-nowrap">
-        Dosage Pacs
-      </button>
-      <button onclick="switchTab('fastcharge')" id="btn-fastcharge"
-        class="program-tab-btn flex-1 py-3 px-4 rounded-xl border border-gray-800 text-center font-heading text-xs uppercase tracking-wider transition-all whitespace-nowrap">
-        Express Courier
-      </button>
-      <button onclick="switchTab('rfidcontrol')" id="btn-rfidcontrol"
-        class="program-tab-btn flex-1 py-3 px-4 rounded-xl border border-gray-800 text-center font-heading text-xs uppercase tracking-wider transition-all whitespace-nowrap">
-        Insured Copays
-      </button>
-      <button onclick="switchTab('carbonoffset')" id="btn-carbonoffset"
-        class="program-tab-btn flex-1 py-3 px-4 rounded-xl border border-gray-800 text-center font-heading text-xs uppercase tracking-wider transition-all whitespace-nowrap">
-        Vaccine Drives
-      </button>
-      <button onclick="switchTab('support')" id="btn-support"
-        class="program-tab-btn flex-1 py-3 px-4 rounded-xl border border-gray-800 text-center font-heading text-xs uppercase tracking-wider transition-all whitespace-nowrap">
-        Pharmacist Care
-      </button>
-    </div>
-  </div>
+  
 
   <!-- Tab Contents Wrapper -->
   <main class="container max-w-7xl mx-auto px-4 py-12">
@@ -689,10 +645,10 @@
       <div class="md:col-span-2 space-y-3">
         <h5 class="text-white text-xs font-semibold uppercase tracking-wider">Services</h5>
         <ul class="space-y-2 text-xs p-0 list-none">
-          <li><a href="programs.html" class="hover:text-white transition-colors text-decoration-none">OTC Medicines</a></li>
-          <li><a href="programs.html" class="hover:text-white transition-colors text-decoration-none">Chronic Refills</a></li>
-          <li><a href="coaching.html" class="hover:text-white transition-colors text-decoration-none">Prescriptions</a></li>
-          <li><a href="coaching.html" class="hover:text-white transition-colors text-decoration-none">Pharmacist Consult</a></li>
+          <li><a href="medicines.html" class="hover:text-white transition-colors text-decoration-none">OTC Medicines</a></li>
+          <li><a href="medicines.html" class="hover:text-white transition-colors text-decoration-none">Chronic Refills</a></li>
+          <li><a href="prescriptions.html" class="hover:text-white transition-colors text-decoration-none">Prescriptions</a></li>
+          <li><a href="prescriptions.html" class="hover:text-white transition-colors text-decoration-none">Pharmacist Consult</a></li>
         </ul>
       </div>
 
@@ -700,7 +656,7 @@
         <h5 class="text-white text-xs font-semibold uppercase tracking-wider">Company</h5>
         <ul class="space-y-2 text-xs p-0 list-none">
           <li><a href="about.html" class="hover:text-white transition-colors text-decoration-none">Our Story</a></li>
-          <li><a href="community.html" class="hover:text-white transition-colors text-decoration-none">Health Blog</a></li>
+          <li><a href="health-blog.html" class="hover:text-white transition-colors text-decoration-none">Health Blog</a></li>
           <li><a href="contact.html" class="hover:text-white transition-colors text-decoration-none">Contact Support</a></li>
           <li><a href="dashboard.html" class="hover:text-white transition-colors text-decoration-none">Patient Portal</a></li>
         </ul>
